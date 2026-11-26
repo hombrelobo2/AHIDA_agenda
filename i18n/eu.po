@@ -1,0 +1,449 @@
+# Traducción de «Lee tu agenda» — Euskara
+# Copyright (C) Lee tu agenda — Licencia GPL-3.0
+#
+# Para el traductor: rellena cada msgstr con la traducción del msgid.
+# - msgctxt es solo un identificador interno: no lo cambies.
+# - Mantén igual los marcadores %1$d, %1$s, %2$d… (se sustituyen por números o textos).
+# - Los emojis (📞, 📖, ✓…) pueden quedarse igual.
+# - Si dejas un msgstr vacío, la app mostrará ese texto en castellano.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Lee tu agenda\n"
+"POT-Creation-Date: 2026-11-26 16:52\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Texto de presentación bajo el título de la app
+#: app/src/main/res/values/strings.xml:main_intro
+msgctxt "main_intro"
+msgid "Cada día, a la hora que elijas, tu agenda aparecerá a pantalla completa y tendrás que tocar cada entrada para darla por leída."
+msgstr "Egunero, zuk aukeratutako orduan, zure agenda pantaila osoan agertuko da, eta sarrera bakoitza ukitu beharko duzu irakurritzat emateko."
+
+#. Selector de idioma de la app
+#: app/src/main/res/values/strings.xml:language
+msgctxt "language"
+msgid "🌐 Idioma"
+msgstr "🌐 Hizkuntza"
+
+#. Opción del selector de idioma: usar el idioma configurado en el móvil
+#: app/src/main/res/values/strings.xml:lang_system
+msgctxt "lang_system"
+msgid "Idioma del móvil"
+msgstr "Mugikorraren hizkuntza"
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_permissions
+msgctxt "section_permissions"
+msgid "1 · Permisos"
+msgstr "1 · Baimenak"
+
+#: app/src/main/res/values/strings.xml:perm_calendar
+msgctxt "perm_calendar"
+msgid "Leer el calendario"
+msgstr "Egutegia irakurri"
+
+#: app/src/main/res/values/strings.xml:perm_calendar_desc
+msgctxt "perm_calendar_desc"
+msgid "Para ver tus eventos de hoy."
+msgstr "Gaurko gertaerak ikusteko."
+
+#: app/src/main/res/values/strings.xml:perm_notifications
+msgctxt "perm_notifications"
+msgid "Notificaciones"
+msgstr "Jakinarazpenak"
+
+#: app/src/main/res/values/strings.xml:perm_notifications_desc
+msgctxt "perm_notifications_desc"
+msgid "Para el aviso que abre la agenda."
+msgstr "Agenda irekitzen duen abisurako."
+
+#: app/src/main/res/values/strings.xml:perm_fullscreen
+msgctxt "perm_fullscreen"
+msgid "Pantalla completa"
+msgstr "Pantaila osoa"
+
+#: app/src/main/res/values/strings.xml:perm_fullscreen_desc
+msgctxt "perm_fullscreen_desc"
+msgid "Para que salte sobre la pantalla de bloqueo."
+msgstr "Blokeo-pantailaren gainean ager dadin."
+
+#: app/src/main/res/values/strings.xml:perm_exact
+msgctxt "perm_exact"
+msgid "Alarmas exactas"
+msgstr "Alarma zehatzak"
+
+#: app/src/main/res/values/strings.xml:perm_exact_desc
+msgctxt "perm_exact_desc"
+msgid "Para que salte justo a su hora."
+msgstr "Bere orduan zehazki ager dadin."
+
+#. Nombre del permiso de Android «Mostrar sobre otras apps»
+#: app/src/main/res/values/strings.xml:perm_overlay
+msgctxt "perm_overlay"
+msgid "Mostrar sobre otras apps"
+msgstr "Beste aplikazioen gainean bistaratu"
+
+#: app/src/main/res/values/strings.xml:perm_overlay_desc
+msgctxt "perm_overlay_desc"
+msgid "Recomendado: sin esto, si estás usando el móvil solo verás una notificación en vez de la pantalla completa."
+msgstr "Gomendatua: hau gabe, mugikorra erabiltzen ari bazara, jakinarazpen bat baino ez duzu ikusiko pantaila osoaren ordez."
+
+#: app/src/main/res/values/strings.xml:perm_battery
+msgctxt "perm_battery"
+msgid "Sin restricción de batería"
+msgstr "Bateria-murrizketarik gabe"
+
+#: app/src/main/res/values/strings.xml:perm_battery_desc
+msgctxt "perm_battery_desc"
+msgid "Evita que el sistema retrase o cancele el aviso (importante en Xiaomi, Samsung, Huawei…)."
+msgstr "Sistemak abisua atzeratzea edo bertan behera uztea saihesten du (garrantzitsua Xiaomi, Samsung, Huawei… gailuetan)."
+
+#. Botón para conceder un permiso que falta
+#: app/src/main/res/values/strings.xml:grant
+msgctxt "grant"
+msgid "Conceder"
+msgstr "Baimendu"
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_when
+msgctxt "section_when"
+msgid "2 · Cuándo"
+msgstr "2 · Noiz"
+
+#: app/src/main/res/values/strings.xml:daily_enable
+msgctxt "daily_enable"
+msgid "Activar el aviso diario"
+msgstr "Eguneko abisua aktibatu"
+
+#: app/src/main/res/values/strings.xml:alert_time
+msgctxt "alert_time"
+msgid "Hora del aviso"
+msgstr "Abisuaren ordua"
+
+#. Ajuste: cada cuántos minutos vuelve a abrirse la agenda si no se ha terminado
+#: app/src/main/res/values/strings.xml:nag_label
+msgctxt "nag_label"
+msgid "Si no la terminas, volver a abrirla"
+msgstr "Amaitzen ez baduzu, berriro ireki"
+
+#: app/src/main/res/values/strings.xml:nag_never
+msgctxt "nag_never"
+msgid "No insistir"
+msgstr "Ez tematu"
+
+#. %1$d = número de minutos
+#: app/src/main/res/values/strings.xml:nag_every
+msgctxt "nag_every"
+msgid "Cada %1$d min"
+msgstr "%1$d minuturo"
+
+#. Ajuste: hora a partir de la cual ya no se insiste ese día
+#: app/src/main/res/values/strings.xml:quiet_from
+msgctxt "quiet_from"
+msgid "Dejar de insistir a partir de"
+msgstr "Tematzeari utzi ordu honetatik aurrera"
+
+#: app/src/main/res/values/strings.xml:skip_empty
+msgctxt "skip_empty"
+msgid "No avisar los días sin eventos"
+msgstr "Ez abisatu gertaerarik gabeko egunetan"
+
+#: app/src/main/res/values/strings.xml:status_done
+msgctxt "status_done"
+msgid "✓ Hoy ya la has leído."
+msgstr "✓ Gaur irakurri duzu jada."
+
+#: app/src/main/res/values/strings.xml:status_pending
+msgctxt "status_pending"
+msgid "Pendiente de leer hoy."
+msgstr "Gaur irakurtzeko dago."
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_calendars
+msgctxt "section_calendars"
+msgid "3 · Calendarios"
+msgstr "3 · Egutegiak"
+
+#: app/src/main/res/values/strings.xml:calendars_need_perm
+msgctxt "calendars_need_perm"
+msgid "Concede el permiso del calendario para ver la lista."
+msgstr "Eman egutegirako baimena zerrenda ikusteko."
+
+#: app/src/main/res/values/strings.xml:calendar_not_synced
+msgctxt "calendar_not_synced"
+msgid "⚠ No sincronizado en Android: sus eventos no llegan al móvil"
+msgstr "⚠ Ez dago Android-en sinkronizatuta: bere gertaerak ez dira mugikorrera iristen"
+
+#. Calendario sin nombre
+#: app/src/main/res/values/strings.xml:calendar_unnamed
+msgctxt "calendar_unnamed"
+msgid "(sin nombre)"
+msgstr "(izenik gabe)"
+
+#: app/src/main/res/values/strings.xml:diag_button
+msgctxt "diag_button"
+msgid "Diagnóstico: ¿qué eventos ve la app?"
+msgstr "Diagnostikoa: zer gertaera ikusten ditu aplikazioak?"
+
+#: app/src/main/res/values/strings.xml:diag_title
+msgctxt "diag_title"
+msgid "Diagnóstico"
+msgstr "Diagnostikoa"
+
+#: app/src/main/res/values/strings.xml:close
+msgctxt "close"
+msgid "Cerrar"
+msgstr "Itxi"
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_test
+msgctxt "section_test"
+msgid "4 · Probar"
+msgstr "4 · Probatu"
+
+#: app/src/main/res/values/strings.xml:open_now
+msgctxt "open_now"
+msgid "Abrir la agenda ahora"
+msgstr "Ireki agenda orain"
+
+#: app/src/main/res/values/strings.xml:simulate
+msgctxt "simulate"
+msgid "Simular el aviso dentro de 15 s"
+msgstr "Simulatu abisua 15 s barru"
+
+#: app/src/main/res/values/strings.xml:simulate_toast
+msgctxt "simulate_toast"
+msgid "Bloquea el móvil y espera 15 segundos"
+msgstr "Blokeatu mugikorra eta itxaron 15 segundo"
+
+#. Vuelve a dejar la agenda de hoy como «sin leer»
+#: app/src/main/res/values/strings.xml:reset_today
+msgctxt "reset_today"
+msgid "Reiniciar el día de hoy"
+msgstr "Berrabiarazi gaurko eguna"
+
+#: app/src/main/res/values/strings.xml:exit_help
+msgctxt "exit_help"
+msgid "Para salir de la agenda sin terminar (para llamar, por ejemplo) usa el botón 📞 o el botón de inicio. Las llamadas entrantes y las alarmas del reloj se muestran encima con normalidad. La agenda seguirá pendiente y volverá a abrirse sola."
+msgstr "Agendatik amaitu gabe irteteko (deitzeko, adibidez), erabili 📞 botoia edo hasierako botoia. Jasotako deiak eta erlojuaren alarmak gainean agertzen dira, ohi bezala. Agenda zain geratuko da eta berriro irekiko da berez."
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_about
+msgctxt "section_about"
+msgid "Acerca de"
+msgstr "Honi buruz"
+
+#. %1$s = número de versión (1.4.0), %2$s = código interno de compilación
+#: app/src/main/res/values/strings.xml:version
+msgctxt "version"
+msgid "Versión %1$s (%2$s)"
+msgstr "%1$s bertsioa (%2$s)"
+
+#: app/src/main/res/values/strings.xml:about_text
+msgctxt "about_text"
+msgid "Software libre (licencia GPL-3.0): sin anuncios, sin internet y sin recoger datos. Tu agenda no sale del móvil."
+msgstr "Software librea (GPL-3.0 lizentzia): iragarkirik gabe, internetik gabe eta daturik bildu gabe. Zure agenda ez da mugikorretik ateratzen."
+
+#. Botón. El manual en PDF de momento solo existe en castellano: en otros idiomas conviene indicarlo
+#: app/src/main/res/values/strings.xml:manual_button
+msgctxt "manual_button"
+msgid "📖 Manual de uso (PDF)"
+msgstr "📖 Erabiltzailearen gida (PDF, gaztelaniaz)"
+
+#: app/src/main/res/values/strings.xml:source_button
+msgctxt "source_button"
+msgid "Ver el código en GitHub"
+msgstr "Ikusi kodea GitHub-en"
+
+#: app/src/main/res/values/strings.xml:updates_button
+msgctxt "updates_button"
+msgid "Buscar actualizaciones"
+msgstr "Bilatu eguneratzeak"
+
+#. Aviso al pulsar el botón «atrás», que no cierra la agenda
+#: app/src/main/res/values/strings.xml:back_blocked
+msgctxt "back_blocked"
+msgid "Primero lee tu agenda 🙂  (Para llamar, usa el botón 📞 o el botón de inicio)"
+msgstr "Irakurri lehenik zure agenda 🙂  (Deitzeko, erabili 📞 botoia edo hasierako botoia)"
+
+#. FORMATO DE FECHA (Java DateTimeFormatter), no es texto normal. EEEE = día de la semana, d = día del mes, MMMM = mes, LLLL = mes en forma independiente. El texto fijo va entre comillas simples. Ejemplo en castellano: «miércoles 4 de noviembre»
+#: app/src/main/res/values/strings.xml:date_pattern
+msgctxt "date_pattern"
+msgid "EEEE d 'de' MMMM"
+msgstr "LLLL'ren' d'a', EEEE"
+
+#. Cabecera de la agenda. %1$s = fecha de hoy (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:today_header
+msgctxt "today_header"
+msgid "HOY · %1$s"
+msgstr "GAUR · %1$s"
+
+#: app/src/main/res/values/strings.xml:agenda_title
+msgctxt "agenda_title"
+msgid "Lee cada entrada y tócala"
+msgstr "Irakurri sarrera bakoitza eta ukitu"
+
+#. Botón para abrir el marcador de teléfono
+#: app/src/main/res/values/strings.xml:call
+msgctxt "call"
+msgid "📞 Llamar"
+msgstr "📞 Deitu"
+
+#: app/src/main/res/values/strings.xml:no_calendar_perm
+msgctxt "no_calendar_perm"
+msgid ""
+"Falta el permiso del calendario.\n"
+"Abre la app «Lee tu agenda» y concédelo."
+msgstr ""
+"Egutegirako baimena falta da.\n"
+"Ireki «Lee tu agenda» aplikazioa eta eman baimena."
+
+#: app/src/main/res/values/strings.xml:nothing_today
+msgctxt "nothing_today"
+msgid "Hoy no hay nada en tu agenda. 🎉"
+msgstr "Gaur ez duzu ezer agendan. 🎉"
+
+#. Evento que dura todo el día (en lugar de la hora)
+#: app/src/main/res/values/strings.xml:all_day
+msgctxt "all_day"
+msgid "Todo el día"
+msgstr "Egun osoa"
+
+#. Etiqueta corta en los eventos que aparecen por primera vez. Mejor en mayúsculas y breve
+#: app/src/main/res/values/strings.xml:new_badge
+msgctxt "new_badge"
+msgid "NUEVO"
+msgstr "BERRIA"
+
+#: app/src/main/res/values/strings.xml:read_hint
+msgctxt "read_hint"
+msgid "Toca cuando la hayas leído"
+msgstr "Ukitu irakurri duzunean"
+
+#: app/src/main/res/values/strings.xml:read_hint_done
+msgctxt "read_hint_done"
+msgid "✓ Leída  ·  mantén pulsado para desmarcar"
+msgstr "✓ Irakurrita  ·  luze sakatu markatzea kentzeko"
+
+#. Evento sin título
+#: app/src/main/res/values/strings.xml:untitled
+msgctxt "untitled"
+msgid "(sin título)"
+msgstr "(izenbururik gabe)"
+
+#: app/src/main/res/values/strings.xml:nothing_pending
+msgctxt "nothing_pending"
+msgid "Nada pendiente"
+msgstr "Ezer ez dago zain"
+
+#. Progreso. %1$d = leídas, %2$d = total
+#: app/src/main/res/values/strings.xml:progress
+msgctxt "progress"
+msgid "%1$d de %2$d leídas"
+msgstr "%1$d/%2$d irakurrita"
+
+#. Botón final, cuando todas están leídas
+#: app/src/main/res/values/strings.xml:done
+msgctxt "done"
+msgid "✓ Hecho"
+msgstr "✓ Eginda"
+
+#. Botón final mientras faltan entradas. %1$d = cuántas faltan
+#: app/src/main/res/values/strings.xml:remaining
+msgctxt "remaining"
+msgid "Faltan %1$d"
+msgstr "%1$d falta"
+
+#. Aviso si se tocan las tarjetas demasiado rápido
+#: app/src/main/res/values/strings.xml:too_fast
+msgctxt "too_fast"
+msgid "Despacio: léela de verdad 👀"
+msgstr "Poliki: irakurri benetan 👀"
+
+#: app/src/main/res/values/strings.xml:review_done
+msgctxt "review_done"
+msgid "¡Agenda leída! 💪"
+msgstr "Agenda irakurrita! 💪"
+
+#. Nombre del canal de notificaciones (se ve en los ajustes de Android)
+#: app/src/main/res/values/strings.xml:channel_name
+msgctxt "channel_name"
+msgid "Revisión de la agenda"
+msgstr "Agendaren berrikuspena"
+
+#: app/src/main/res/values/strings.xml:channel_desc
+msgctxt "channel_desc"
+msgid "Abre la agenda del día a pantalla completa"
+msgstr "Gaurko agenda pantaila osoan irekitzen du"
+
+#: app/src/main/res/values/strings.xml:notif_title
+msgctxt "notif_title"
+msgid "📅 Lee tu agenda de hoy"
+msgstr "📅 Irakurri gaurko agenda"
+
+#. %1$d = número de entradas sin leer
+#: app/src/main/res/values/strings.xml:notif_pending
+msgctxt "notif_pending"
+msgid "Entradas por leer: %1$d. Tócalas una a una."
+msgstr "Irakurtzeko sarrerak: %1$d. Ukitu banan-banan."
+
+#: app/src/main/res/values/strings.xml:notif_generic
+msgctxt "notif_generic"
+msgid "Revisa tu agenda de hoy."
+msgstr "Begiratu gaurko agenda."
+
+#: app/src/main/res/values/strings.xml:diag_no_perm
+msgctxt "diag_no_perm"
+msgid "Sin permiso de calendario."
+msgstr "Egutegirako baimenik ez."
+
+#: app/src/main/res/values/strings.xml:diag_calendars
+msgctxt "diag_calendars"
+msgid "CALENDARIOS"
+msgstr "EGUTEGIAK"
+
+#: app/src/main/res/values/strings.xml:diag_hidden
+msgctxt "diag_hidden"
+msgid "(oculto)"
+msgstr "(ezkutatuta)"
+
+#: app/src/main/res/values/strings.xml:diag_not_synced
+msgctxt "diag_not_synced"
+msgid "(sin sincronizar)"
+msgstr "(sinkronizatu gabe)"
+
+#. %1$d = número de eventos guardados en el móvil
+#: app/src/main/res/values/strings.xml:diag_event_count
+msgctxt "diag_event_count"
+msgid "%1$d eventos en el móvil"
+msgstr "%1$d gertaera mugikorrean"
+
+#: app/src/main/res/values/strings.xml:diag_events
+msgctxt "diag_events"
+msgid "EVENTOS (ayer–mañana)"
+msgstr "GERTAERAK (atzo–bihar)"
+
+#. %1$s y %2$s = fecha y hora de inicio y de fin
+#: app/src/main/res/values/strings.xml:diag_all_day
+msgctxt "diag_all_day"
+msgid "todo el día %1$s → %2$s"
+msgstr "egun osoa %1$s → %2$s"
+
+#. Motivos por los que un evento no sale en la agenda
+#: app/src/main/res/values/strings.xml:reason_not_chosen
+msgctxt "reason_not_chosen"
+msgid "calendario no elegido"
+msgstr "egutegia ez dago hautatuta"
+
+#: app/src/main/res/values/strings.xml:reason_declined
+msgctxt "reason_declined"
+msgid "invitación rechazada"
+msgstr "gonbidapena baztertuta"
+
+#: app/src/main/res/values/strings.xml:reason_not_today
+msgctxt "reason_not_today"
+msgid "no es de hoy"
+msgstr "ez da gaurkoa"

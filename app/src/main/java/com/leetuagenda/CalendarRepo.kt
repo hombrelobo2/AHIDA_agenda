@@ -59,7 +59,7 @@ object CalendarRepo {
                 out.add(
                     CalendarInfo(
                         id = c.getLong(0),
-                        name = c.getString(1) ?: "(sin nombre)",
+                        name = c.getString(1) ?: "",
                         account = c.getString(2) ?: "",
                         visible = c.getInt(3) == 1,
                         synced = c.getInt(4) == 1,
@@ -138,7 +138,7 @@ object CalendarRepo {
                         begin = c.getLong(1),
                         end = c.getLong(2),
                         allDay = c.getInt(3) == 1,
-                        title = c.getString(4)?.trim().takeUnless { it.isNullOrEmpty() } ?: "(sin título)",
+                        title = c.getString(4)?.trim() ?: "",
                         location = c.getString(5)?.trim() ?: "",
                         description = c.getString(6),
                         calendarName = c.getString(7) ?: "",
@@ -203,7 +203,7 @@ object CalendarRepo {
         c: android.database.Cursor, b: Long, e: Long, allDay: Boolean, calId: Long, cals: Map<Long, CalendarInfo>
     ) = Raw(
         eventId = c.getLong(0), begin = b, end = e, allDay = allDay,
-        title = c.getString(4)?.trim().takeUnless { it.isNullOrEmpty() } ?: "(sin título)",
+        title = c.getString(4)?.trim() ?: "",
         location = c.getString(5)?.trim() ?: "",
         description = c.getString(6),
         calendarName = cals[calId]?.name ?: "",
@@ -244,9 +244,9 @@ object CalendarRepo {
     }
 
     /** null = es de hoy; si no, el motivo por el que se descarta. */
-    private fun reject(r: Raw, d: Day, included: Set<Long>): String? {
-        if (r.calendarId !in included) return "calendario no elegido"
-        if (r.status == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED) return "invitación rechazada"
+    private fun reject(r: Raw, d: Day, included: Set<Long>): Int? {
+        if (r.calendarId !in included) return R.string.reason_not_chosen
+        if (r.status == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED) return R.string.reason_declined
         val isToday = if (r.allDay) {
             // Solapa con el día de hoy (en UTC o en hora local, según cómo lo guardó la app)
             (r.begin < d.utcEnd && r.end > d.utcStart) &&
@@ -254,7 +254,7 @@ object CalendarRepo {
         } else {
             (r.begin < d.end && r.end > d.start) || (r.begin == r.end && r.begin in d.start until d.end)
         }
-        return if (isToday) null else "no es de hoy"
+        return if (isToday) null else R.string.reason_not_today
     }
 
     fun today(ctx: Context): List<AgendaItem> {
@@ -276,7 +276,7 @@ object CalendarRepo {
 
     /** Informe para ver qué calendarios y eventos encuentra la app y por qué descarta cada uno. */
     fun diagnose(ctx: Context): String {
-        if (!hasPermission(ctx)) return "Sin permiso de calendario."
+        if (!hasPermission(ctx)) return ctx.getString(R.string.diag_no_perm)
         val sb = StringBuilder()
         val d = today()
         val included = includedIds(ctx)
@@ -284,28 +284,28 @@ object CalendarRepo {
         val fmtUtc = DateTimeFormatter.ofPattern("dd/MM HH:mm'Z'").withZone(ZoneOffset.UTC)
 
         val version = try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName } catch (e: Exception) { "?" }
-        sb.append("Versión $version (${BuildConfig.COMMIT})\n\n")
+        sb.append(ctx.getString(R.string.version, version, BuildConfig.COMMIT)).append("\n\n")
         val counts = eventCounts(ctx)
-        sb.append("CALENDARIOS\n")
+        sb.append(ctx.getString(R.string.diag_calendars)).append("\n")
         calendars(ctx).forEach {
             sb.append(if (it.id in included) "✓ " else "✗ ")
             sb.append("${it.name}  [${it.account}]")
-            if (!it.visible) sb.append("  (oculto)")
-            if (!it.synced) sb.append("  (sin sincronizar)")
-            sb.append("  · ${counts[it.id] ?: 0} eventos en el móvil")
+            if (!it.visible) sb.append("  ").append(ctx.getString(R.string.diag_hidden))
+            if (!it.synced) sb.append("  ").append(ctx.getString(R.string.diag_not_synced))
+            sb.append("  · ").append(ctx.getString(R.string.diag_event_count, counts[it.id] ?: 0))
             sb.append("\n")
         }
-        sb.append("\nEVENTOS (ayer–mañana)\n")
+        sb.append("\n").append(ctx.getString(R.string.diag_events)).append("\n")
         val cals = calendars(ctx).associateBy { it.id }
         allRaw(ctx, d.start - 86_400_000L, d.end + 86_400_000L, included).forEach { r ->
             val why = reject(r, d, included)
             sb.append(if (why == null) "✓ " else "✗ ")
-            sb.append(r.title)
+            sb.append(r.title.ifEmpty { ctx.getString(R.string.untitled) })
             sb.append("\n    ")
-            if (r.allDay) sb.append("todo el día ${fmtUtc.format(Instant.ofEpochMilli(r.begin))} → ${fmtUtc.format(Instant.ofEpochMilli(r.end))}")
+            if (r.allDay) sb.append(ctx.getString(R.string.diag_all_day, fmtUtc.format(Instant.ofEpochMilli(r.begin)), fmtUtc.format(Instant.ofEpochMilli(r.end))))
             else sb.append("${fmt.format(Instant.ofEpochMilli(r.begin))} → ${fmt.format(Instant.ofEpochMilli(r.end))}")
             sb.append("\n    ${cals[r.calendarId]?.name ?: r.calendarName}")
-            if (why != null) sb.append(" · $why")
+            if (why != null) sb.append(" · ").append(ctx.getString(why))
             sb.append("\n")
         }
         return sb.toString()

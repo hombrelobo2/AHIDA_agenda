@@ -1,4 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    TEXTOS DE LA APP EN CASTELLANO (idioma de origen).
+
+    Las traducciones NO se escriben aquí: están en i18n/eu.po (euskera) e i18n/en.po (inglés),
+    en formato gettext, igual que Flask-Babel. Al compilar se convierten solas a values-eu/ y values-en/.
+    Después de cambiar o añadir textos aquí, ejecuta:  python3 i18n/actualizar.py
+    Los comentarios encima de cada texto llegan al traductor como notas.
+-->
 <resources>
-    <string name="app_name">Lee tu agenda</string>
+    <string name="app_name" translatable="false">Lee tu agenda</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_eu" translatable="false">Euskara</string>
+
+    <!-- ===== Pantalla de configuración ===== -->
+    <!-- Texto de presentación bajo el título de la app -->
+    <string name="main_intro">Cada día, a la hora que elijas, tu agenda aparecerá a pantalla completa y tendrás que tocar cada entrada para darla por leída.</string>
+    <!-- Selector de idioma de la app -->
+    <string name="language">🌐 Idioma</string>
+    <!-- Opción del selector de idioma: usar el idioma configurado en el móvil -->
+    <string name="lang_system">Idioma del móvil</string>
+
+    <!-- Título de sección (se muestra en mayúsculas) -->
+    <string name="section_permissions">1 · Permisos</string>
+    <string name="perm_calendar">Leer el calendario</string>
+    <string name="perm_calendar_desc">Para ver tus eventos de hoy.</string>
+    <string name="perm_notifications">Notificaciones</string>
+    <string name="perm_notifications_desc">Para el aviso que abre la agenda.</string>
+    <string name="perm_fullscreen">Pantalla completa</string>
+    <string name="perm_fullscreen_desc">Para que salte sobre la pantalla de bloqueo.</string>
+    <string name="perm_exact">Alarmas exactas</string>
+    <string name="perm_exact_desc">Para que salte justo a su hora.</string>
+    <!-- Nombre del permiso de Android «Mostrar sobre otras apps» -->
+    <string name="perm_overlay">Mostrar sobre otras apps</string>
+    <string name="perm_overlay_desc">Recomendado: sin esto, si estás usando el móvil solo verás una notificación en vez de la pantalla completa.</string>
+    <string name="perm_battery">Sin restricción de batería</string>
+    <string name="perm_battery_desc">Evita que el sistema retrase o cancele el aviso (importante en Xiaomi, Samsung, Huawei…).</string>
+    <!-- Botón para conceder un permiso que falta -->
+    <string name="grant">Conceder</string>
+
+    <!-- Título de sección (se muestra en mayúsculas) -->
+    <string name="section_when">2 · Cuándo</string>
+    <string name="daily_enable">Activar el aviso diario</string>
+    <string name="alert_time">Hora del aviso</string>
+    <!-- Ajuste: cada cuántos minutos vuelve a abrirse la agenda si no se ha terminado -->
+    <string name="nag_label">Si no la terminas, volver a abrirla</string>
+    <string name="nag_never">No insistir</string>
+    <!-- %1$d = número de minutos -->
+    <string name="nag_every">Cada %1$d min</string>
+    <!-- Ajuste: hora a partir de la cual ya no se insiste ese día -->
+    <string name="quiet_from">Dejar de insistir a partir de</string>
+    <string name="skip_empty">No avisar los días sin eventos</string>
+    <string name="status_done">✓ Hoy ya la has leído.</string>
+    <string name="status_pending">Pendiente de leer hoy.</string>
+
+    <!-- Título de sección (se muestra en mayúsculas) -->
+    <string name="section_calendars">3 · Calendarios</string>
+    <string name="calendars_need_perm">Concede el permiso del calendario para ver la lista.</string>
+    <string name="calendar_not_synced">⚠ No sincronizado en Android: sus eventos no llegan al móvil</string>
+    <!-- Calendario sin nombre -->
+    <string name="calendar_unnamed">(sin nombre)</string>
+    <string name="diag_button">Diagnóstico: ¿qué eventos ve la app?</string>
+    <string name="diag_title">Diagnóstico</string>
+    <string name="close">Cerrar</string>
+
+    <!-- Título de sección (se muestra en mayúsculas) -->
+    <string name="section_test">4 · Probar</string>
+    <string name="open_now">Abrir la agenda ahora</string>
+    <string name="simulate">Simular el aviso dentro de 15 s</string>
+    <string name="simulate_toast">Bloquea el móvil y espera 15 segundos</string>
+    <!-- Vuelve a dejar la agenda de hoy como «sin leer» -->
+    <string name="reset_today">Reiniciar el día de hoy</string>
+    <string name="exit_help">Para salir de la agenda sin terminar (para llamar, por ejemplo) usa el botón 📞 o el botón de inicio. Las llamadas entrantes y las alarmas del reloj se muestran encima con normalidad. La agenda seguirá pendiente y volverá a abrirse sola.</string>
+
+    <!-- Título de sección (se muestra en mayúsculas) -->
+    <string name="section_about">Acerca de</string>
+    <!-- %1$s = número de versión (1.4.0), %2$s = código interno de compilación -->
+    <string name="version">Versión %1$s (%2$s)</string>
+    <string name="about_text">Software libre (licencia GPL-3.0): sin anuncios, sin internet y sin recoger datos. Tu agenda no sale del móvil.</string>
+    <!-- Botón. El manual en PDF de momento solo existe en castellano: en otros idiomas conviene indicarlo -->
+    <string name="manual_button">📖 Manual de uso (PDF)</string>
+    <string name="source_button">Ver el código en GitHub</string>
+    <string name="updates_button">Buscar actualizaciones</string>
+
+    <!-- ===== Pantalla de la agenda (a pantalla completa) ===== -->
+    <!-- Aviso al pulsar el botón «atrás», que no cierra la agenda -->
+    <string name="back_blocked">Primero lee tu agenda 🙂  (Para llamar, usa el botón 📞 o el botón de inicio)</string>
+    <!-- FORMATO DE FECHA (Java DateTimeFormatter), no es texto normal.
+         EEEE = día de la semana, d = día del mes, MMMM = mes, LLLL = mes en forma independiente.
+         El texto fijo va entre comillas simples. Ejemplo en castellano: «miércoles 4 de noviembre» -->
+    <string name="date_pattern" formatted="false">EEEE d \'de\' MMMM</string>
+    <!-- Cabecera de la agenda. %1$s = fecha de hoy (se muestra en mayúsculas) -->
+    <string name="today_header">HOY · %1$s</string>
+    <string name="agenda_title">Lee cada entrada y tócala</string>
+    <!-- Botón para abrir el marcador de teléfono -->
+    <string name="call">📞 Llamar</string>
+    <string name="no_calendar_perm">Falta el permiso del calendario.\nAbre la app «Lee tu agenda» y concédelo.</string>
+    <string name="nothing_today">Hoy no hay nada en tu agenda. 🎉</string>
+    <!-- Evento que dura todo el día (en lugar de la hora) -->
+    <string name="all_day">Todo el día</string>
+    <!-- Etiqueta corta en los eventos que aparecen por primera vez. Mejor en mayúsculas y breve -->
+    <string name="new_badge">NUEVO</string>
+    <string name="read_hint">Toca cuando la hayas leído</string>
+    <string name="read_hint_done">✓ Leída  ·  mantén pulsado para desmarcar</string>
+    <!-- Evento sin título -->
+    <string name="untitled">(sin título)</string>
+    <string name="nothing_pending">Nada pendiente</string>
+    <!-- Progreso. %1$d = leídas, %2$d = total -->
+    <string name="progress">%1$d de %2$d leídas</string>
+    <!-- Botón final, cuando todas están leídas -->
+    <string name="done">✓ Hecho</string>
+    <!-- Botón final mientras faltan entradas. %1$d = cuántas faltan -->
+    <string name="remaining">Faltan %1$d</string>
+    <!-- Aviso si se tocan las tarjetas demasiado rápido -->
+    <string name="too_fast">Despacio: léela de verdad 👀</string>
+    <string name="review_done">¡Agenda leída! 💪</string>
+
+    <!-- ===== Notificación ===== -->
+    <!-- Nombre del canal de notificaciones (se ve en los ajustes de Android) -->
+    <string name="channel_name">Revisión de la agenda</string>
+    <string name="channel_desc">Abre la agenda del día a pantalla completa</string>
+    <string name="notif_title">📅 Lee tu agenda de hoy</string>
+    <!-- %1$d = número de entradas sin leer -->
+    <string name="notif_pending">Entradas por leer: %1$d. Tócalas una a una.</string>
+    <string name="notif_generic">Revisa tu agenda de hoy.</string>
+
+    <!-- ===== Diagnóstico (texto técnico para resolver problemas) ===== -->
+    <string name="diag_no_perm">Sin permiso de calendario.</string>
+    <string name="diag_calendars">CALENDARIOS</string>
+    <string name="diag_hidden">(oculto)</string>
+    <string name="diag_not_synced">(sin sincronizar)</string>
+    <!-- %1$d = número de eventos guardados en el móvil -->
+    <string name="diag_event_count">%1$d eventos en el móvil</string>
+    <string name="diag_events">EVENTOS (ayer–mañana)</string>
+    <!-- %1$s y %2$s = fecha y hora de inicio y de fin -->
+    <string name="diag_all_day">todo el día %1$s → %2$s</string>
+    <!-- Motivos por los que un evento no sale en la agenda -->
+    <string name="reason_not_chosen">calendario no elegido</string>
+    <string name="reason_declined">invitación rechazada</string>
+    <string name="reason_not_today">no es de hoy</string>
 </resources>

@@ -44,6 +44,24 @@ Se genera con `python3 docs/guia/render.py` (portada `docs/guia/portada.html` + 
 - `AgendaActivity.MIN_MS_BETWEEN_TAPS`: tiempo mínimo entre toques (1200 ms).
 - Requiere Android 8.0 o superior.
 
+## Idiomas y traducciones
+
+La app está en **castellano, euskera e inglés**. Por defecto usa el idioma del móvil; se puede cambiar en la propia app (**🌐 Idioma**, arriba del todo) o, en Android 13+, en *Ajustes → Aplicaciones → Lee tu agenda → Idioma*.
+
+Las traducciones están en `i18n/`, en formato **gettext (.po)**, el mismo que usa Flask-Babel:
+
+| Archivo | Qué es |
+|---|---|
+| `i18n/messages.pot` | Plantilla con todos los textos en castellano y notas para el traductor |
+| `i18n/eu.po` | Euskera (borrador inicial: pendiente de revisión por una persona nativa) |
+| `i18n/en.po` | Inglés |
+
+**Para traducir:** abre el `.po` con [Poedit](https://poedit.net) (gratuito) o con cualquier editor de texto y rellena o corrige cada `msgstr`. Mantén igual los marcadores `%1$d`, `%1$s`… Un texto vacío o marcado como *fuzzy* se muestra en castellano.
+
+**Al compilar**, Gradle convierte los `.po` a recursos de Android (`values-eu/`, `values-en/`) automáticamente: basta con subir el `.po` corregido al repositorio.
+
+**Para desarrolladores:** los textos de origen están en `app/src/main/res/values/strings.xml` (castellano). Después de añadir o cambiar alguno, ejecuta `python3 i18n/actualizar.py` para regenerar la plantilla y actualizar los `.po` (los textos cambiados quedan marcados como *fuzzy* para revisar).
+
 ## Firma del APK
 
 La clave de firma **no está en el repositorio**. GitHub Actions la lee de los *secrets* del repositorio

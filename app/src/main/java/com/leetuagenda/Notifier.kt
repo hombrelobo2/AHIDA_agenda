@@ -20,8 +20,15 @@ object Notifier {
     fun ensureChannel(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) != null) return
-        val ch = NotificationChannel(CHANNEL, "Revisión de la agenda", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Abre la agenda del día a pantalla completa"
+        refreshChannel(ctx)
+    }
+
+    /** Crea el canal o actualiza su nombre al idioma actual (Android conserva sonido e importancia). */
+    fun refreshChannel(base: Context) {
+        val ctx = Lang.wrap(base)
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        val ch = NotificationChannel(CHANNEL, ctx.getString(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = ctx.getString(R.string.channel_desc)
             enableVibration(true)
             vibrationPattern = longArrayOf(0, 400, 200, 400)
             setSound(
@@ -51,17 +58,18 @@ object Notifier {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
 
     /** Muestra el aviso y abre la agenda. */
-    fun show(ctx: Context, pending: Int) {
+    fun show(base: Context, pending: Int) {
+        val ctx = Lang.wrap(base)
         ensureChannel(ctx)
         val pi = PendingIntent.getActivity(
             ctx, 1, agendaIntent(ctx),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        val text = if (pending > 0) "Tienes $pending entradas por leer. Tócalas una a una."
-                   else "Revisa tu agenda de hoy."
+        val text = if (pending > 0) ctx.getString(R.string.notif_pending, pending)
+                   else ctx.getString(R.string.notif_generic)
         val n = Notification.Builder(ctx, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_menu_agenda)
-            .setContentTitle("📅 Lee tu agenda de hoy")
+            .setContentTitle(ctx.getString(R.string.notif_title))
             .setContentText(text)
             .setCategory(Notification.CATEGORY_REMINDER)
             .setVisibility(Notification.VISIBILITY_PUBLIC)

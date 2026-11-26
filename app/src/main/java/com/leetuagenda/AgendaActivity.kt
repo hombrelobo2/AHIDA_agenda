@@ -64,6 +64,10 @@ class AgendaActivity : Activity() {
     private val textMain = Color.parseColor("#F3F4F8")
     private val textSoft = Color.parseColor("#A6AABB")
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
@@ -108,7 +112,7 @@ class AgendaActivity : Activity() {
     private fun onBackBlocked() {
         Toast.makeText(
             this,
-            "Primero lee tu agenda 🙂  (Para llamar, usa el botón 📞 o el botón de inicio)",
+            getString(R.string.back_blocked),
             Toast.LENGTH_SHORT
         ).show()
     }
@@ -136,16 +140,17 @@ class AgendaActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(20), dp(20), dp(12))
         }
-        val date = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale("es", "ES")))
+        val loc = Lang.locale(this)
+        val date = LocalDate.now().format(DateTimeFormatter.ofPattern(getString(R.string.date_pattern), loc))
         header.addView(TextView(this).apply {
-            text = "HOY · " + date.uppercase(Locale("es", "ES"))
+            text = getString(R.string.today_header, date).uppercase(loc)
             setTextColor(accent)
             textSize = 13f
             letterSpacing = 0.08f
             typeface = Typeface.DEFAULT_BOLD
         })
         header.addView(TextView(this).apply {
-            text = "Lee cada entrada y tócala"
+            text = getString(R.string.agenda_title)
             setTextColor(textMain)
             textSize = 26f
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
@@ -184,7 +189,7 @@ class AgendaActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val callButton = Button(this).apply {
-            text = "📞 Llamar"
+            text = getString(R.string.call)
             isAllCaps = false
             textSize = 16f
             setTextColor(textMain)
@@ -233,9 +238,9 @@ class AgendaActivity : Activity() {
         val checked = prefs.checkedToday()
 
         if (!CalendarRepo.hasPermission(this)) {
-            list.addView(message("Falta el permiso del calendario.\nAbre la app «Lee tu agenda» y concédelo."))
+            list.addView(message(getString(R.string.no_calendar_perm)))
         } else if (items.isEmpty()) {
-            list.addView(message("Hoy no hay nada en tu agenda. 🎉"))
+            list.addView(message(getString(R.string.nothing_today)))
         }
 
         val zone = ZoneId.systemDefault()
@@ -271,7 +276,7 @@ class AgendaActivity : Activity() {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
             }
-            val timeText = if (item.allDay) "Todo el día" else {
+            val timeText = if (item.allDay) getString(R.string.all_day) else {
                 val b = Instant.ofEpochMilli(item.begin).atZone(zone).format(hm)
                 val e = Instant.ofEpochMilli(item.end).atZone(zone).format(hm)
                 if (b == e) b else "$b – $e"
@@ -284,7 +289,7 @@ class AgendaActivity : Activity() {
             })
             if (item.eventId.toString() in newKeys) {
                 top.addView(TextView(this).apply {
-                    text = "NUEVO"
+                    text = getString(R.string.new_badge)
                     setTextColor(bg)
                     textSize = 11f
                     typeface = Typeface.DEFAULT_BOLD
@@ -297,7 +302,7 @@ class AgendaActivity : Activity() {
             body.addView(top)
 
             body.addView(TextView(this).apply {
-                text = item.title
+                text = item.title.ifEmpty { getString(R.string.untitled) }
                 setTextColor(if (isDone) textSoft else textMain)
                 textSize = 21f
                 typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
@@ -322,7 +327,7 @@ class AgendaActivity : Activity() {
                 })
             }
             body.addView(TextView(this).apply {
-                text = if (isDone) "✓ Leída  ·  mantén pulsado para desmarcar" else "Toca cuando la hayas leído"
+                text = getString(if (isDone) R.string.read_hint_done else R.string.read_hint)
                 setTextColor(if (isDone) green else Color.parseColor("#6E7389"))
                 textSize = 12f
                 setPadding(0, dp(10), 0, 0)
@@ -362,10 +367,10 @@ class AgendaActivity : Activity() {
         val total = items.size
         val read = items.count { it.key in checked }
         val allRead = read == total
-        progressText.text = if (total == 0) "Nada pendiente" else "$read de $total leídas"
+        progressText.text = if (total == 0) getString(R.string.nothing_pending) else getString(R.string.progress, read, total)
         progressBar.progress = if (total == 0) 100 else read * 100 / total
         doneButton.isEnabled = allRead
-        doneButton.text = if (allRead) "✓ Hecho" else "Faltan ${total - read}"
+        doneButton.text = if (allRead) getString(R.string.done) else getString(R.string.remaining, total - read)
         doneButton.setTextColor(if (allRead) bg else textSoft)
         doneButton.background = rounded(if (allRead) green else Color.parseColor("#262938"), 26)
     }
@@ -384,7 +389,7 @@ class AgendaActivity : Activity() {
         if (now - lastTap < MIN_MS_BETWEEN_TAPS) {
             // Demasiado rápido: probablemente no la has leído
             ObjectAnimator.ofFloat(v, "translationX", 0f, 18f, -18f, 12f, -12f, 0f).setDuration(350).start()
-            Toast.makeText(this, "Despacio: léela de verdad 👀", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.too_fast), Toast.LENGTH_SHORT).show()
             return
         }
         lastTap = now
@@ -397,7 +402,7 @@ class AgendaActivity : Activity() {
         prefs.markDoneToday()
         Scheduler.cancelNag(this)
         Notifier.clear(this)
-        Toast.makeText(this, "¡Agenda leída! 💪", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.review_done), Toast.LENGTH_SHORT).show()
         finishAndRemoveTask()
     }
 }

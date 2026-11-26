@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.TimePickerDialog
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -27,6 +28,10 @@ import android.widget.Toast
 /** Pantalla de configuración: permisos, hora diaria y opciones. */
 class MainActivity : Activity() {
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
+
     private lateinit var prefs: Prefs
     private lateinit var content: LinearLayout
 
@@ -39,7 +44,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
-        Notifier.ensureChannel(this)
+        Notifier.refreshChannel(this)   // nombre del canal en el idioma actual
 
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -109,25 +114,41 @@ class MainActivity : Activity() {
         content.removeAllViews()
 
         content.addView(TextView(this).apply {
-            text = "Lee tu agenda"
+            text = getString(R.string.app_name)
             textSize = 28f
             setTextColor(textMain)
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         })
         content.addView(TextView(this).apply {
-            text = "Cada día, a la hora que elijas, tu agenda aparecerá a pantalla completa y tendrás que tocar cada entrada para darla por leída."
+            text = getString(R.string.main_intro)
             textSize = 15f
             setTextColor(textSoft)
             setPadding(0, dp(6), 0, dp(14))
         })
 
+        // --- Idioma ---
+        val langCard = card()
+        val langTag = Lang.current(this)
+        val langIdx = Lang.OPTIONS.indexOfFirst { it.first == langTag }.coerceAtLeast(0)
+        langCard.addView(settingRow(getString(R.string.language), getString(Lang.OPTIONS[langIdx].second), top = 0) {
+            val labels = Lang.OPTIONS.map { getString(it.second) }.toTypedArray()
+            android.app.AlertDialog.Builder(this)
+                .setTitle(getString(R.string.language))
+                .setSingleChoiceItems(labels, langIdx) { d, which ->
+                    d.dismiss()
+                    if (which != langIdx) Lang.set(this, Lang.OPTIONS[which].first)
+                }
+                .show()
+        })
+        addCard(langCard)
+
         // --- Permisos ---
-        content.addView(sectionTitle("1 · Permisos"))
+        content.addView(sectionTitle(getString(R.string.section_permissions)))
         val perms = card()
-        permRow(perms, "Leer el calendario", "Para ver tus eventos de hoy.", CalendarRepo.hasPermission(this), true) {
+        permRow(perms, getString(R.string.perm_calendar), getString(R.string.perm_calendar_desc), CalendarRepo.hasPermission(this), true) {
             requestRuntimePerms()
         }
-        permRow(perms, "Notificaciones", "Para el aviso que abre la agenda.", Notifier.canNotify(this), true) {
+        permRow(perms, getString(R.string.perm_notifications), getString(R.string.perm_notifications_desc), Notifier.canNotify(this), true) {
             if (Build.VERSION.SDK_INT >= 33 &&
                 checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
             ) requestRuntimePerms()
@@ -135,23 +156,21 @@ class MainActivity : Activity() {
                 putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
             }
         }
-        permRow(perms, "Pantalla completa", "Para que salte sobre la pantalla de bloqueo.", Notifier.canFullScreen(this), true) {
+        permRow(perms, getString(R.string.perm_fullscreen), getString(R.string.perm_fullscreen_desc), Notifier.canFullScreen(this), true) {
             if (Build.VERSION.SDK_INT >= 34) openSettings(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, true)
         }
-        permRow(perms, "Alarmas exactas", "Para que salte justo a su hora.", Scheduler.canExact(this), true) {
+        permRow(perms, getString(R.string.perm_exact), getString(R.string.perm_exact_desc), Scheduler.canExact(this), true) {
             if (Build.VERSION.SDK_INT >= 31) openSettings(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, true)
         }
         permRow(
-            perms, "Mostrar sobre otras apps",
-            "Recomendado: sin esto, si estás usando el móvil solo verás una notificación en vez de la pantalla completa.",
+            perms, getString(R.string.perm_overlay), getString(R.string.perm_overlay_desc),
             Notifier.canOverlay(this), false
         ) {
             openSettings(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, true)
         }
         val pm = getSystemService(PowerManager::class.java)
         permRow(
-            perms, "Sin restricción de batería",
-            "Evita que el sistema retrase o cancele el aviso (importante en Xiaomi, Samsung, Huawei…).",
+            perms, getString(R.string.perm_battery), getString(R.string.perm_battery_desc),
             pm.isIgnoringBatteryOptimizations(packageName), false
         ) {
             @SuppressLint("BatteryLife")
@@ -161,10 +180,10 @@ class MainActivity : Activity() {
         addCard(perms)
 
         // --- Horario ---
-        content.addView(sectionTitle("2 · Cuándo"))
+        content.addView(sectionTitle(getString(R.string.section_when)))
         val sched = card()
         val enable = Switch(this).apply {
-            text = "Activar el aviso diario"
+            text = getString(R.string.daily_enable)
             textSize = 17f
             setTextColor(textMain)
             isChecked = prefs.enabled
@@ -177,7 +196,7 @@ class MainActivity : Activity() {
         }
         sched.addView(enable)
 
-        sched.addView(settingRow("Hora del aviso", "%02d:%02d".format(prefs.hour, prefs.minute)) {
+        sched.addView(settingRow(getString(R.string.alert_time), "%02d:%02d".format(prefs.hour, prefs.minute)) {
             TimePickerDialog(this, { _, h, m ->
                 prefs.hour = h; prefs.minute = m
                 Scheduler.scheduleDaily(this)
@@ -185,15 +204,15 @@ class MainActivity : Activity() {
             }, prefs.hour, prefs.minute, true).show()
         })
 
-        val nagLabel = if (prefs.nagMinutes == 0) "No insistir" else "Cada ${prefs.nagMinutes} min"
-        sched.addView(settingRow("Si no la terminas, volver a abrirla", nagLabel) {
+        val nagLabel = if (prefs.nagMinutes == 0) getString(R.string.nag_never) else getString(R.string.nag_every, prefs.nagMinutes)
+        sched.addView(settingRow(getString(R.string.nag_label), nagLabel) {
             val options = intArrayOf(5, 10, 15, 30, 60, 0)
             val idx = options.indexOf(prefs.nagMinutes)
             prefs.nagMinutes = options[(idx + 1) % options.size]
             render()
         })
 
-        sched.addView(settingRow("Dejar de insistir a partir de", "%02d:00".format(prefs.quietHour)) {
+        sched.addView(settingRow(getString(R.string.quiet_from), "%02d:00".format(prefs.quietHour)) {
             TimePickerDialog(this, { _, h, _ ->
                 prefs.quietHour = if (h == 0) 23 else h
                 render()
@@ -201,7 +220,7 @@ class MainActivity : Activity() {
         })
 
         sched.addView(Switch(this).apply {
-            text = "No avisar los días sin eventos"
+            text = getString(R.string.skip_empty)
             textSize = 15f
             setTextColor(textMain)
             isChecked = prefs.skipEmpty
@@ -210,7 +229,7 @@ class MainActivity : Activity() {
         })
 
         if (prefs.enabled) {
-            val status = if (prefs.isDoneToday()) "✓ Hoy ya la has leído." else "Pendiente de leer hoy."
+            val status = getString(if (prefs.isDoneToday()) R.string.status_done else R.string.status_pending)
             sched.addView(TextView(this).apply {
                 text = status
                 textSize = 14f
@@ -221,21 +240,21 @@ class MainActivity : Activity() {
         addCard(sched)
 
         // --- Calendarios ---
-        content.addView(sectionTitle("3 · Calendarios"))
+        content.addView(sectionTitle(getString(R.string.section_calendars)))
         val calCard = card()
         val cals = CalendarRepo.calendars(this)
         if (cals.isEmpty()) {
             calCard.addView(TextView(this).apply {
-                text = "Concede el permiso del calendario para ver la lista."
+                text = getString(R.string.calendars_need_perm)
                 textSize = 14f; setTextColor(textSoft)
             })
         } else {
             val included = CalendarRepo.includedIds(this).toMutableSet()
             cals.forEach { cal ->
                 calCard.addView(android.widget.CheckBox(this).apply {
-                    text = cal.name + (if (cal.account.isNotEmpty() && cal.account != cal.name) "\n" + cal.account else "") +
-                        (if (!cal.synced)
-                            "\n⚠ No sincronizado en Android: sus eventos no llegan al móvil" else "")
+                    val name = cal.name.ifEmpty { getString(R.string.calendar_unnamed) }
+                    text = name + (if (cal.account.isNotEmpty() && cal.account != cal.name) "\n" + cal.account else "") +
+                        (if (!cal.synced) "\n" + getString(R.string.calendar_not_synced) else "")
                     textSize = 15f
                     setTextColor(textMain)
                     buttonTintList = android.content.res.ColorStateList.valueOf(cal.color or 0xFF000000.toInt())
@@ -248,7 +267,7 @@ class MainActivity : Activity() {
                 })
             }
         }
-        calCard.addView(button("Diagnóstico: ¿qué eventos ve la app?") {
+        calCard.addView(button(getString(R.string.diag_button)) {
             val tv = TextView(this).apply {
                 text = CalendarRepo.diagnose(this@MainActivity)
                 textSize = 13f
@@ -256,24 +275,24 @@ class MainActivity : Activity() {
                 setPadding(dp(20), dp(12), dp(20), dp(12))
             }
             android.app.AlertDialog.Builder(this)
-                .setTitle("Diagnóstico")
+                .setTitle(getString(R.string.diag_title))
                 .setView(ScrollView(this).apply { addView(tv) })
-                .setPositiveButton("Cerrar", null)
+                .setPositiveButton(getString(R.string.close), null)
                 .show()
         }, fullWidth().apply { topMargin = dp(10) })
         addCard(calCard)
 
         // --- Probar ---
-        content.addView(sectionTitle("4 · Probar"))
+        content.addView(sectionTitle(getString(R.string.section_test)))
         val test = card()
-        test.addView(button("Abrir la agenda ahora", primary = true) {
+        test.addView(button(getString(R.string.open_now), primary = true) {
             startActivity(Notifier.agendaIntent(this))
         }, fullWidth())
-        test.addView(button("Simular el aviso dentro de 15 s") {
+        test.addView(button(getString(R.string.simulate)) {
             Scheduler.scheduleTest(this, 15)
-            Toast.makeText(this, "Bloquea el móvil y espera 15 segundos", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.simulate_toast), Toast.LENGTH_LONG).show()
         }, fullWidth().apply { topMargin = dp(10) })
-        test.addView(button("Reiniciar el día de hoy") {
+        test.addView(button(getString(R.string.reset_today)) {
             getSharedPreferences("cfg", MODE_PRIVATE).edit()
                 .remove("doneDate").remove("checked_" + prefs.todayKey()).apply()
             render()
@@ -281,42 +300,40 @@ class MainActivity : Activity() {
         addCard(test)
 
         content.addView(TextView(this).apply {
-            text = "Para salir de la agenda sin terminar (para llamar, por ejemplo) usa el botón 📞 o el botón de inicio. " +
-                "Las llamadas entrantes y las alarmas del reloj se muestran encima con normalidad. " +
-                "La agenda seguirá pendiente y volverá a abrirse sola."
+            text = getString(R.string.exit_help)
             textSize = 13f
             setTextColor(textSoft)
             setPadding(dp(4), dp(4), dp(4), 0)
         })
 
         // --- Acerca de ---
-        content.addView(sectionTitle("Acerca de"))
+        content.addView(sectionTitle(getString(R.string.section_about)))
         val about = card()
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "?" }
         about.addView(TextView(this).apply {
-            text = "Lee tu agenda"
+            text = getString(R.string.app_name)
             textSize = 17f
             setTextColor(textMain)
             typeface = Typeface.DEFAULT_BOLD
         })
         about.addView(TextView(this).apply {
-            text = "Versión $version (${BuildConfig.COMMIT})"
+            text = getString(R.string.version, version, BuildConfig.COMMIT)
             textSize = 14f
             setTextColor(textSoft)
             setPadding(0, dp(2), 0, dp(6))
         })
         about.addView(TextView(this).apply {
-            text = "Software libre (licencia GPL-3.0): sin anuncios, sin internet y sin recoger datos. Tu agenda no sale del móvil."
+            text = getString(R.string.about_text)
             textSize = 14f
             setTextColor(textSoft)
         })
-        about.addView(button("📖 Manual de uso (PDF)", primary = true) {
+        about.addView(button(getString(R.string.manual_button), primary = true) {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse(MANUAL_URL)))
         }, fullWidth().apply { topMargin = dp(12) })
-        about.addView(button("Ver el código en GitHub") {
+        about.addView(button(getString(R.string.source_button)) {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL)))
         }, fullWidth().apply { topMargin = dp(10) })
-        about.addView(button("Buscar actualizaciones") {
+        about.addView(button(getString(R.string.updates_button)) {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse("$REPO_URL/releases/latest")))
         }, fullWidth().apply { topMargin = dp(10) })
         addCard(about)
@@ -353,16 +370,16 @@ class MainActivity : Activity() {
         })
         row.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         if (!granted) {
-            row.addView(button("Conceder") { action() },
+            row.addView(button(getString(R.string.grant)) { action() },
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)).apply { marginStart = dp(10) })
         }
         parent.addView(row)
     }
 
-    private fun settingRow(label: String, value: String, onClick: () -> Unit) = LinearLayout(this).apply {
+    private fun settingRow(label: String, value: String, top: Int = 14, onClick: () -> Unit) = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(0, dp(14), 0, dp(4))
+        setPadding(0, dp(top), 0, dp(4))
         isClickable = true
         setOnClickListener { onClick() }
         addView(TextView(context).apply {

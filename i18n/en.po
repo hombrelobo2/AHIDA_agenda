@@ -1,0 +1,449 @@
+# Traducción de «Lee tu agenda» — English
+# Copyright (C) Lee tu agenda — Licencia GPL-3.0
+#
+# Para el traductor: rellena cada msgstr con la traducción del msgid.
+# - msgctxt es solo un identificador interno: no lo cambies.
+# - Mantén igual los marcadores %1$d, %1$s, %2$d… (se sustituyen por números o textos).
+# - Los emojis (📞, 📖, ✓…) pueden quedarse igual.
+# - Si dejas un msgstr vacío, la app mostrará ese texto en castellano.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Lee tu agenda\n"
+"POT-Creation-Date: 2026-11-26 16:52\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Texto de presentación bajo el título de la app
+#: app/src/main/res/values/strings.xml:main_intro
+msgctxt "main_intro"
+msgid "Cada día, a la hora que elijas, tu agenda aparecerá a pantalla completa y tendrás que tocar cada entrada para darla por leída."
+msgstr "Every day, at the time you choose, your agenda will appear full screen and you'll need to tap each entry to mark it as read."
+
+#. Selector de idioma de la app
+#: app/src/main/res/values/strings.xml:language
+msgctxt "language"
+msgid "🌐 Idioma"
+msgstr "🌐 Language"
+
+#. Opción del selector de idioma: usar el idioma configurado en el móvil
+#: app/src/main/res/values/strings.xml:lang_system
+msgctxt "lang_system"
+msgid "Idioma del móvil"
+msgstr "Phone language"
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_permissions
+msgctxt "section_permissions"
+msgid "1 · Permisos"
+msgstr "1 · Permissions"
+
+#: app/src/main/res/values/strings.xml:perm_calendar
+msgctxt "perm_calendar"
+msgid "Leer el calendario"
+msgstr "Read the calendar"
+
+#: app/src/main/res/values/strings.xml:perm_calendar_desc
+msgctxt "perm_calendar_desc"
+msgid "Para ver tus eventos de hoy."
+msgstr "To see today's events."
+
+#: app/src/main/res/values/strings.xml:perm_notifications
+msgctxt "perm_notifications"
+msgid "Notificaciones"
+msgstr "Notifications"
+
+#: app/src/main/res/values/strings.xml:perm_notifications_desc
+msgctxt "perm_notifications_desc"
+msgid "Para el aviso que abre la agenda."
+msgstr "For the alert that opens your agenda."
+
+#: app/src/main/res/values/strings.xml:perm_fullscreen
+msgctxt "perm_fullscreen"
+msgid "Pantalla completa"
+msgstr "Full screen"
+
+#: app/src/main/res/values/strings.xml:perm_fullscreen_desc
+msgctxt "perm_fullscreen_desc"
+msgid "Para que salte sobre la pantalla de bloqueo."
+msgstr "So it can appear over the lock screen."
+
+#: app/src/main/res/values/strings.xml:perm_exact
+msgctxt "perm_exact"
+msgid "Alarmas exactas"
+msgstr "Exact alarms"
+
+#: app/src/main/res/values/strings.xml:perm_exact_desc
+msgctxt "perm_exact_desc"
+msgid "Para que salte justo a su hora."
+msgstr "So it appears right on time."
+
+#. Nombre del permiso de Android «Mostrar sobre otras apps»
+#: app/src/main/res/values/strings.xml:perm_overlay
+msgctxt "perm_overlay"
+msgid "Mostrar sobre otras apps"
+msgstr "Display over other apps"
+
+#: app/src/main/res/values/strings.xml:perm_overlay_desc
+msgctxt "perm_overlay_desc"
+msgid "Recomendado: sin esto, si estás usando el móvil solo verás una notificación en vez de la pantalla completa."
+msgstr "Recommended: without it, if you're using your phone you'll only see a notification instead of the full screen."
+
+#: app/src/main/res/values/strings.xml:perm_battery
+msgctxt "perm_battery"
+msgid "Sin restricción de batería"
+msgstr "No battery restrictions"
+
+#: app/src/main/res/values/strings.xml:perm_battery_desc
+msgctxt "perm_battery_desc"
+msgid "Evita que el sistema retrase o cancele el aviso (importante en Xiaomi, Samsung, Huawei…)."
+msgstr "Stops the system from delaying or cancelling the alert (important on Xiaomi, Samsung, Huawei…)."
+
+#. Botón para conceder un permiso que falta
+#: app/src/main/res/values/strings.xml:grant
+msgctxt "grant"
+msgid "Conceder"
+msgstr "Allow"
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_when
+msgctxt "section_when"
+msgid "2 · Cuándo"
+msgstr "2 · When"
+
+#: app/src/main/res/values/strings.xml:daily_enable
+msgctxt "daily_enable"
+msgid "Activar el aviso diario"
+msgstr "Turn on the daily alert"
+
+#: app/src/main/res/values/strings.xml:alert_time
+msgctxt "alert_time"
+msgid "Hora del aviso"
+msgstr "Alert time"
+
+#. Ajuste: cada cuántos minutos vuelve a abrirse la agenda si no se ha terminado
+#: app/src/main/res/values/strings.xml:nag_label
+msgctxt "nag_label"
+msgid "Si no la terminas, volver a abrirla"
+msgstr "If you don't finish it, reopen it"
+
+#: app/src/main/res/values/strings.xml:nag_never
+msgctxt "nag_never"
+msgid "No insistir"
+msgstr "Don't insist"
+
+#. %1$d = número de minutos
+#: app/src/main/res/values/strings.xml:nag_every
+msgctxt "nag_every"
+msgid "Cada %1$d min"
+msgstr "Every %1$d min"
+
+#. Ajuste: hora a partir de la cual ya no se insiste ese día
+#: app/src/main/res/values/strings.xml:quiet_from
+msgctxt "quiet_from"
+msgid "Dejar de insistir a partir de"
+msgstr "Stop insisting from"
+
+#: app/src/main/res/values/strings.xml:skip_empty
+msgctxt "skip_empty"
+msgid "No avisar los días sin eventos"
+msgstr "No alert on days without events"
+
+#: app/src/main/res/values/strings.xml:status_done
+msgctxt "status_done"
+msgid "✓ Hoy ya la has leído."
+msgstr "✓ You've already read it today."
+
+#: app/src/main/res/values/strings.xml:status_pending
+msgctxt "status_pending"
+msgid "Pendiente de leer hoy."
+msgstr "Not read yet today."
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_calendars
+msgctxt "section_calendars"
+msgid "3 · Calendarios"
+msgstr "3 · Calendars"
+
+#: app/src/main/res/values/strings.xml:calendars_need_perm
+msgctxt "calendars_need_perm"
+msgid "Concede el permiso del calendario para ver la lista."
+msgstr "Allow calendar access to see the list."
+
+#: app/src/main/res/values/strings.xml:calendar_not_synced
+msgctxt "calendar_not_synced"
+msgid "⚠ No sincronizado en Android: sus eventos no llegan al móvil"
+msgstr "⚠ Not synced on Android: its events don't reach the phone"
+
+#. Calendario sin nombre
+#: app/src/main/res/values/strings.xml:calendar_unnamed
+msgctxt "calendar_unnamed"
+msgid "(sin nombre)"
+msgstr "(no name)"
+
+#: app/src/main/res/values/strings.xml:diag_button
+msgctxt "diag_button"
+msgid "Diagnóstico: ¿qué eventos ve la app?"
+msgstr "Diagnostics: which events does the app see?"
+
+#: app/src/main/res/values/strings.xml:diag_title
+msgctxt "diag_title"
+msgid "Diagnóstico"
+msgstr "Diagnostics"
+
+#: app/src/main/res/values/strings.xml:close
+msgctxt "close"
+msgid "Cerrar"
+msgstr "Close"
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_test
+msgctxt "section_test"
+msgid "4 · Probar"
+msgstr "4 · Test"
+
+#: app/src/main/res/values/strings.xml:open_now
+msgctxt "open_now"
+msgid "Abrir la agenda ahora"
+msgstr "Open the agenda now"
+
+#: app/src/main/res/values/strings.xml:simulate
+msgctxt "simulate"
+msgid "Simular el aviso dentro de 15 s"
+msgstr "Simulate the alert in 15 s"
+
+#: app/src/main/res/values/strings.xml:simulate_toast
+msgctxt "simulate_toast"
+msgid "Bloquea el móvil y espera 15 segundos"
+msgstr "Lock your phone and wait 15 seconds"
+
+#. Vuelve a dejar la agenda de hoy como «sin leer»
+#: app/src/main/res/values/strings.xml:reset_today
+msgctxt "reset_today"
+msgid "Reiniciar el día de hoy"
+msgstr "Reset today"
+
+#: app/src/main/res/values/strings.xml:exit_help
+msgctxt "exit_help"
+msgid "Para salir de la agenda sin terminar (para llamar, por ejemplo) usa el botón 📞 o el botón de inicio. Las llamadas entrantes y las alarmas del reloj se muestran encima con normalidad. La agenda seguirá pendiente y volverá a abrirse sola."
+msgstr "To leave the agenda without finishing (to make a call, for example), use the 📞 button or the home button. Incoming calls and clock alarms appear on top as usual. The agenda will stay pending and will open again by itself."
+
+#. Título de sección (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:section_about
+msgctxt "section_about"
+msgid "Acerca de"
+msgstr "About"
+
+#. %1$s = número de versión (1.4.0), %2$s = código interno de compilación
+#: app/src/main/res/values/strings.xml:version
+msgctxt "version"
+msgid "Versión %1$s (%2$s)"
+msgstr "Version %1$s (%2$s)"
+
+#: app/src/main/res/values/strings.xml:about_text
+msgctxt "about_text"
+msgid "Software libre (licencia GPL-3.0): sin anuncios, sin internet y sin recoger datos. Tu agenda no sale del móvil."
+msgstr "Free software (GPL-3.0 licence): no ads, no internet and no data collection. Your agenda never leaves your phone."
+
+#. Botón. El manual en PDF de momento solo existe en castellano: en otros idiomas conviene indicarlo
+#: app/src/main/res/values/strings.xml:manual_button
+msgctxt "manual_button"
+msgid "📖 Manual de uso (PDF)"
+msgstr "📖 User guide (PDF, in Spanish)"
+
+#: app/src/main/res/values/strings.xml:source_button
+msgctxt "source_button"
+msgid "Ver el código en GitHub"
+msgstr "View the source code on GitHub"
+
+#: app/src/main/res/values/strings.xml:updates_button
+msgctxt "updates_button"
+msgid "Buscar actualizaciones"
+msgstr "Check for updates"
+
+#. Aviso al pulsar el botón «atrás», que no cierra la agenda
+#: app/src/main/res/values/strings.xml:back_blocked
+msgctxt "back_blocked"
+msgid "Primero lee tu agenda 🙂  (Para llamar, usa el botón 📞 o el botón de inicio)"
+msgstr "Read your agenda first 🙂  (To make a call, use the 📞 button or the home button)"
+
+#. FORMATO DE FECHA (Java DateTimeFormatter), no es texto normal. EEEE = día de la semana, d = día del mes, MMMM = mes, LLLL = mes en forma independiente. El texto fijo va entre comillas simples. Ejemplo en castellano: «miércoles 4 de noviembre»
+#: app/src/main/res/values/strings.xml:date_pattern
+msgctxt "date_pattern"
+msgid "EEEE d 'de' MMMM"
+msgstr "EEEE, MMMM d"
+
+#. Cabecera de la agenda. %1$s = fecha de hoy (se muestra en mayúsculas)
+#: app/src/main/res/values/strings.xml:today_header
+msgctxt "today_header"
+msgid "HOY · %1$s"
+msgstr "TODAY · %1$s"
+
+#: app/src/main/res/values/strings.xml:agenda_title
+msgctxt "agenda_title"
+msgid "Lee cada entrada y tócala"
+msgstr "Read each entry and tap it"
+
+#. Botón para abrir el marcador de teléfono
+#: app/src/main/res/values/strings.xml:call
+msgctxt "call"
+msgid "📞 Llamar"
+msgstr "📞 Call"
+
+#: app/src/main/res/values/strings.xml:no_calendar_perm
+msgctxt "no_calendar_perm"
+msgid ""
+"Falta el permiso del calendario.\n"
+"Abre la app «Lee tu agenda» y concédelo."
+msgstr ""
+"Calendar access is missing.\n"
+"Open the «Lee tu agenda» app and allow it."
+
+#: app/src/main/res/values/strings.xml:nothing_today
+msgctxt "nothing_today"
+msgid "Hoy no hay nada en tu agenda. 🎉"
+msgstr "Nothing on your agenda today. 🎉"
+
+#. Evento que dura todo el día (en lugar de la hora)
+#: app/src/main/res/values/strings.xml:all_day
+msgctxt "all_day"
+msgid "Todo el día"
+msgstr "All day"
+
+#. Etiqueta corta en los eventos que aparecen por primera vez. Mejor en mayúsculas y breve
+#: app/src/main/res/values/strings.xml:new_badge
+msgctxt "new_badge"
+msgid "NUEVO"
+msgstr "NEW"
+
+#: app/src/main/res/values/strings.xml:read_hint
+msgctxt "read_hint"
+msgid "Toca cuando la hayas leído"
+msgstr "Tap once you've read it"
+
+#: app/src/main/res/values/strings.xml:read_hint_done
+msgctxt "read_hint_done"
+msgid "✓ Leída  ·  mantén pulsado para desmarcar"
+msgstr "✓ Read  ·  long-press to unmark"
+
+#. Evento sin título
+#: app/src/main/res/values/strings.xml:untitled
+msgctxt "untitled"
+msgid "(sin título)"
+msgstr "(untitled)"
+
+#: app/src/main/res/values/strings.xml:nothing_pending
+msgctxt "nothing_pending"
+msgid "Nada pendiente"
+msgstr "Nothing pending"
+
+#. Progreso. %1$d = leídas, %2$d = total
+#: app/src/main/res/values/strings.xml:progress
+msgctxt "progress"
+msgid "%1$d de %2$d leídas"
+msgstr "%1$d of %2$d read"
+
+#. Botón final, cuando todas están leídas
+#: app/src/main/res/values/strings.xml:done
+msgctxt "done"
+msgid "✓ Hecho"
+msgstr "✓ Done"
+
+#. Botón final mientras faltan entradas. %1$d = cuántas faltan
+#: app/src/main/res/values/strings.xml:remaining
+msgctxt "remaining"
+msgid "Faltan %1$d"
+msgstr "%1$d left"
+
+#. Aviso si se tocan las tarjetas demasiado rápido
+#: app/src/main/res/values/strings.xml:too_fast
+msgctxt "too_fast"
+msgid "Despacio: léela de verdad 👀"
+msgstr "Slow down: really read it 👀"
+
+#: app/src/main/res/values/strings.xml:review_done
+msgctxt "review_done"
+msgid "¡Agenda leída! 💪"
+msgstr "Agenda read! 💪"
+
+#. Nombre del canal de notificaciones (se ve en los ajustes de Android)
+#: app/src/main/res/values/strings.xml:channel_name
+msgctxt "channel_name"
+msgid "Revisión de la agenda"
+msgstr "Agenda review"
+
+#: app/src/main/res/values/strings.xml:channel_desc
+msgctxt "channel_desc"
+msgid "Abre la agenda del día a pantalla completa"
+msgstr "Opens today's agenda full screen"
+
+#: app/src/main/res/values/strings.xml:notif_title
+msgctxt "notif_title"
+msgid "📅 Lee tu agenda de hoy"
+msgstr "📅 Read today's agenda"
+
+#. %1$d = número de entradas sin leer
+#: app/src/main/res/values/strings.xml:notif_pending
+msgctxt "notif_pending"
+msgid "Entradas por leer: %1$d. Tócalas una a una."
+msgstr "Entries to read: %1$d. Tap them one by one."
+
+#: app/src/main/res/values/strings.xml:notif_generic
+msgctxt "notif_generic"
+msgid "Revisa tu agenda de hoy."
+msgstr "Check today's agenda."
+
+#: app/src/main/res/values/strings.xml:diag_no_perm
+msgctxt "diag_no_perm"
+msgid "Sin permiso de calendario."
+msgstr "No calendar access."
+
+#: app/src/main/res/values/strings.xml:diag_calendars
+msgctxt "diag_calendars"
+msgid "CALENDARIOS"
+msgstr "CALENDARS"
+
+#: app/src/main/res/values/strings.xml:diag_hidden
+msgctxt "diag_hidden"
+msgid "(oculto)"
+msgstr "(hidden)"
+
+#: app/src/main/res/values/strings.xml:diag_not_synced
+msgctxt "diag_not_synced"
+msgid "(sin sincronizar)"
+msgstr "(not synced)"
+
+#. %1$d = número de eventos guardados en el móvil
+#: app/src/main/res/values/strings.xml:diag_event_count
+msgctxt "diag_event_count"
+msgid "%1$d eventos en el móvil"
+msgstr "%1$d events on the phone"
+
+#: app/src/main/res/values/strings.xml:diag_events
+msgctxt "diag_events"
+msgid "EVENTOS (ayer–mañana)"
+msgstr "EVENTS (yesterday–tomorrow)"
+
+#. %1$s y %2$s = fecha y hora de inicio y de fin
+#: app/src/main/res/values/strings.xml:diag_all_day
+msgctxt "diag_all_day"
+msgid "todo el día %1$s → %2$s"
+msgstr "all day %1$s → %2$s"
+
+#. Motivos por los que un evento no sale en la agenda
+#: app/src/main/res/values/strings.xml:reason_not_chosen
+msgctxt "reason_not_chosen"
+msgid "calendario no elegido"
+msgstr "calendar not selected"
+
+#: app/src/main/res/values/strings.xml:reason_declined
+msgctxt "reason_declined"
+msgid "invitación rechazada"
+msgstr "invitation declined"
+
+#: app/src/main/res/values/strings.xml:reason_not_today
+msgctxt "reason_not_today"
+msgid "no es de hoy"
+msgstr "not today"
