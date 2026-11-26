@@ -86,6 +86,8 @@
     <string name="manual_button">📖 Manual de uso (PDF)</string>
     <string name="source_button">Ver el código en GitHub</string>
     <string name="updates_button">Buscar actualizaciones</string>
+    <!-- Pie de página de la app (firma del autor del código): no se traduce -->
+    <string name="code_by" translatable="false">code by Hombrelobo</string>
 
     <!-- ===== Pantalla de la agenda (a pantalla completa) ===== -->
     <!-- Aviso al pulsar el botón «atrás», que no cierra la agenda -->

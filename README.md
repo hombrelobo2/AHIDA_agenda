@@ -1,6 +1,6 @@
 # Lee tu agenda · AHIDA
 
-Versión de **[Lee tu agenda](https://github.com/hombrelobo2/LeeTuAgenda)** para **AHIDA, Asociación de personas con TDAH de Bizkaia** (Bizkaiko AGNH duten pertsonen elkartea).
+Versión de **Lee tu agenda** (code by Hombrelobo) para **AHIDA, Asociación de personas con TDAH de Bizkaia** (Bizkaiko AGNH duten pertsonen elkartea).
 Diferencias con la original: paquete propio `org.ahida.agenda` (las dos apps pueden convivir en el mismo móvil), nombre «Lee tu agenda · AHIDA», logo y colores de AHIDA en *Acerca de*, y enlaces de actualización a este repositorio.
 
 📥 **Descargar la última versión:** [Releases](https://github.com/hombrelobo2/AHIDA_agenda/releases/latest)
@@ -9,7 +9,7 @@ App Android que cada día, a la hora que elijas, abre tu agenda **a pantalla com
 
 ## Guía para usuarios
 
-📄 **[Guía de instalación y uso (PDF)](docs/Guia-instalacion-y-uso.pdf)** (de momento es la de la app original; se adaptará tras las pruebas): explicada paso a paso para personas con poca soltura con el móvil. Lista para imprimir o compartir. También se abre desde la app: **Acerca de → 📖 Manual de uso (PDF)**.
+📄 **[Guía de instalación y uso (PDF)](docs/Guia-instalacion-y-uso.pdf)**, con la imagen de AHIDA: explicada paso a paso para personas con poca soltura con el móvil. Lista para imprimir o compartir. También se abre desde la app: **Acerca de → 📖 Manual de uso (PDF)**.
 Se genera con `python3 docs/guia/render.py` (portada `docs/guia/portada.html` + guía `docs/guia/guia.html`).
 
 ## Qué hace

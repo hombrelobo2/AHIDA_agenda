@@ -2,15 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Lee tu agenda · Guía de instalación y uso</title>
+<title>Lee tu agenda · AHIDA · Guía de instalación y uso</title>
 <style>
   
-  :root { --ink:#1B1D29; --soft:#555B70; --indigo:#3949AB; --amber:#E0A21B; --green:#2E9E6A; --line:#DADDE8; --tint:#F2F3F9; }
+  /* Colores de AHIDA: --brand = naranja oscuro legible sobre blanco; --logo = naranja del logo */
+  :root { --ink:#1B1D29; --soft:#555B70; --brand:#C24A20; --logo:#ED6436; --amber:#E0A21B; --green:#2E9E6A; --line:#EADCD5; --tint:#FFF3EE; }
   * { box-sizing: border-box; }
   body { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 11pt; line-height: 1.5; color: var(--ink); margin: 0; }
-  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6pt; color: var(--indigo); letter-spacing: -0.01em; }
-  h2 { font-size: 15pt; margin: 22pt 0 8pt; color: var(--indigo); break-after: avoid; }
-  h2 .n { display:inline-block; width: 22pt; height: 22pt; border-radius: 50%; background: var(--indigo); color: white;
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6pt; color: var(--brand); letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; margin: 22pt 0 8pt; color: var(--brand); break-after: avoid; }
+  h2 .n { display:inline-block; width: 22pt; height: 22pt; border-radius: 50%; background: var(--logo); color: white;
           text-align:center; line-height: 22pt; font-size: 11pt; margin-right: 6pt; vertical-align: 2pt; }
   h3 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
   p { margin: 0 0 7pt; }
@@ -18,16 +19,16 @@
   ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 6pt 0 10pt; }
   ol.steps > li { counter-increment: s; position: relative; padding-left: 30pt; margin-bottom: 8pt; break-inside: avoid; }
   ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 20pt; height: 20pt; border-radius: 50%;
-    border: 1.5pt solid var(--indigo); color: var(--indigo); font-weight: 700; text-align: center; line-height: 17pt; font-size: 10pt; }
+    border: 1.5pt solid var(--brand); color: var(--brand); font-weight: 700; text-align: center; line-height: 17pt; font-size: 10pt; }
   ul { margin: 4pt 0 8pt; padding-left: 16pt; }
   li { margin-bottom: 3pt; }
-  .btn { display: inline-block; border: 1pt solid var(--indigo); color: var(--indigo); border-radius: 10pt; padding: 0 6pt; font-weight: 600; white-space: nowrap; }
-  .btn.solid { background: var(--indigo); color: white; }
+  .btn { display: inline-block; border: 1pt solid var(--brand); color: var(--brand); border-radius: 10pt; padding: 0 6pt; font-weight: 600; white-space: nowrap; }
+  .btn.solid { background: var(--brand); color: white; }
   b, strong { font-weight: 700; }
   .box { border-radius: 8pt; padding: 9pt 12pt; margin: 10pt 0; break-inside: avoid; }
   .tip { background: #EAF6EF; border-left: 4pt solid var(--green); }
-  .warn { background: #FDF3E1; border-left: 4pt solid var(--amber); }
-  .info { background: var(--tint); border-left: 4pt solid var(--indigo); }
+  .warn { background: #FDF6DC; border-left: 4pt solid var(--amber); }
+  .info { background: var(--tint); border-left: 4pt solid var(--brand); }
   .box p:last-child, .box ul:last-child { margin-bottom: 0; }
   .box .t { font-weight: 700; display: block; margin-bottom: 2pt; }
   .cover { display: flex; gap: 18pt; align-items: center; margin: 4pt 0 16pt; padding: 14pt; background: var(--tint); border-radius: 10pt; }
@@ -64,19 +65,26 @@
   .page-break { break-before: page; }
   .foot { margin-top: 18pt; padding-top: 10pt; border-top: 1px solid var(--line); font-size: 9.5pt; color: var(--soft); }
   .toc { background: var(--tint); border-radius: 8pt; padding: 10pt 14pt; margin: 12pt 0; break-inside: avoid; }
-  .toc .t { font-weight: 700; display:block; margin-bottom: 4pt; color: var(--indigo); }
+  .toc .t { font-weight: 700; display:block; margin-bottom: 4pt; color: var(--brand); }
   .toc ol { columns: 2; column-gap: 20pt; margin: 0 0 6pt; padding-left: 18pt; }
   .toc li { margin-bottom: 2pt; }
   .small { font-size: 9.5pt; color: var(--soft); margin: 0; }
   ul.tips li { margin-bottom: 6pt; }
   table.gloss td:first-child { width: 24%; }
+  .brandbar { display: flex; align-items: center; gap: 12pt; background: var(--logo); color: #fff; border-radius: 10pt; padding: 6pt 14pt 6pt 6pt; margin-bottom: 16pt; font-size: 11pt; line-height: 1.35; }
+  .brandbar img { height: 58pt; display: block; }
+  .brandbar b { font-size: 15pt; }
+  .foot { display: flex; gap: 12pt; align-items: center; }
+  .foot img { height: 46pt; border-radius: 6pt; flex: none; }
 </style>
 </head>
 <body>
 
+<div class="brandbar"><img src="__LOGO__" alt="AHIDA"><div><b>Lee tu agenda · AHIDA</b><br>Guía de instalación y uso · versión __VERSION__</div></div>
+
 <h2 style="margin-top:0">¿Para qué sirve?</h2>
 <p>A muchas personas con TDAH les pasa: miran la agenda tantas veces que el ojo «resbala» por encima y ya no la leen de verdad. Las citas están apuntadas, pero se olvidan igual.</p>
-<p><strong>Lee tu agenda</strong> te ayuda así:</p>
+<p><strong>Lee tu agenda · AHIDA</strong> te ayuda así:</p>
 <ul>
   <li>Cada día, a la hora que tú elijas, <strong>aparece sola en la pantalla</strong> con todo lo que tienes ese día.</li>
   <li>Tienes que <strong>tocar cada cita, una por una</strong>, para marcarla como leída. Si vas demasiado deprisa, no cuenta.</li>
@@ -113,25 +121,25 @@
   <div>
     <p><strong>La forma más fácil:</strong> abre la cámara del móvil y apunta a este código cuadrado. Aparecerá un enlace: tócalo.</p>
     <p style="margin-bottom:3pt">Si no funciona, escribe esta dirección en el navegador del móvil (Chrome):</p>
-    <div class="url">https://github.com/hombrelobo2/LeeTuAgenda/releases/download/ultima-version/LeeTuAgenda.apk</div>
+    <div class="url">https://github.com/hombrelobo2/AHIDA_agenda/releases/download/ultima-version/LeeTuAgenda-AHIDA.apk</div>
   </div>
 </div>
 <ol class="steps">
-  <li>Se descargará un archivo llamado <strong>LeeTuAgenda.apk</strong>. Puede que el móvil pregunte si quieres descargarlo: toca <span class="btn">Descargar</span>.</li>
+  <li>Se descargará un archivo llamado <strong>LeeTuAgenda-AHIDA.apk</strong>. Puede que el móvil pregunte si quieres descargarlo: toca <span class="btn">Descargar</span>.</li>
   <li>Algunos móviles avisan de que «el archivo puede ser dañino». Es normal con las apps que no vienen de la tienda Play Store. Toca <span class="btn">Descargar de todos modos</span>.</li>
 </ol>
 <div class="box tip"><span class="t">¿Es segura?</span>
-Sí. Es software libre: el código está publicado para que cualquiera lo revise. No tiene anuncios, no se conecta a internet y no envía tus datos a ningún sitio. No está en Play Store porque es un proyecto voluntario.</div>
+Sí. Es software libre: el código está publicado para que cualquiera lo revise. No tiene anuncios, no se conecta a internet y no envía tus datos a ningún sitio. No está en Play Store porque es un proyecto voluntario de AHIDA.</div>
 
 <h2><span class="n">2</span>Instalar la app</h2>
 <ol class="steps">
-  <li>Cuando termine la descarga, toca el aviso <strong>LeeTuAgenda.apk</strong> que aparece abajo o en la parte de arriba de la pantalla. Si ya no lo ves, abre la app <strong>Archivos</strong> (o «Mis archivos»), entra en <strong>Descargas</strong> y toca el archivo.</li>
+  <li>Cuando termine la descarga, toca el aviso <strong>LeeTuAgenda-AHIDA.apk</strong> que aparece abajo o en la parte de arriba de la pantalla. Si ya no lo ves, abre la app <strong>Archivos</strong> (o «Mis archivos»), entra en <strong>Descargas</strong> y toca el archivo.</li>
   <li>La primera vez, el móvil dirá que no puede instalar apps «de origen desconocido». Toca <span class="btn">Ajustes</span>, activa el interruptor <strong>Permitir de esta fuente</strong> y vuelve atrás con la flecha.</li>
   <li>Toca <span class="btn">Instalar</span>.</li>
   <li>Si aparece un aviso de <strong>Play Protect</strong> diciendo que la app es desconocida, toca <strong>Más detalles</strong> y después <span class="btn">Instalar de todos modos</span>.</li>
   <li>Cuando ponga «Aplicación instalada», toca <span class="btn">Abrir</span>.</li>
 </ol>
-<p>A partir de ahora encontrarás la app entre las demás con este nombre: <strong>Lee tu agenda</strong> (icono azul con una hoja y una marca ✓).</p>
+<p>A partir de ahora encontrarás la app entre las demás con este nombre: <strong>Lee tu agenda · AHIDA</strong> (icono azul con una hoja y una marca ✓).</p>
 
 <h2 class="page-break"><span class="n">3</span>Dar los permisos</h2>
 <p>Al abrir la app verás una lista de permisos. Son necesarios para que la app pueda ver tus citas y aparecer en la pantalla. Junto a cada uno que falte hay un botón <span class="btn">Conceder</span>. Ve uno por uno, de arriba a abajo. Cuando un permiso está listo, aparece en verde con un ✓.</p>
@@ -140,7 +148,7 @@ Sí. Es software libre: el código está publicado para que cualquiera lo revise
   <tr><th>Permiso</th><th>Qué hacer al tocar «Conceder»</th></tr>
   <tr><td>Leer el calendario</td><td>Saldrá una ventana. Toca <span class="btn">Permitir</span>. Después puede salir otra para las notificaciones: toca también <span class="btn">Permitir</span>.</td></tr>
   <tr><td>Notificaciones</td><td>Normalmente ya queda listo con el paso anterior. Si no, se abren los ajustes: activa el interruptor de notificaciones y vuelve atrás.</td></tr>
-  <tr><td>Pantalla completa</td><td>Se abre una pantalla de ajustes. Activa el interruptor junto a <strong>Lee tu agenda</strong> y vuelve atrás con la flecha.</td></tr>
+  <tr><td>Pantalla completa</td><td>Se abre una pantalla de ajustes. Activa el interruptor junto a <strong>Lee tu agenda · AHIDA</strong> y vuelve atrás con la flecha.</td></tr>
   <tr><td>Alarmas exactas</td><td>Igual: activa el interruptor y vuelve atrás.</td></tr>
   <tr><td>Mostrar sobre otras apps <em>(recomendado)</em></td><td>Activa el interruptor y vuelve atrás. Si sale un aviso de «ajuste restringido», mira el recuadro de abajo.</td></tr>
   <tr><td>Sin restricción de batería <em>(recomendado)</em></td><td>Saldrá una pregunta. Toca <span class="btn">Permitir</span>. Así el móvil no «duerme» la app y el aviso llega a su hora.</td></tr>
@@ -151,7 +159,7 @@ Sí. Es software libre: el código está publicado para que cualquiera lo revise
   <p>Android protege algunos permisos en las apps que no vienen de Play Store. Se desbloquea una sola vez:</p>
   <ol class="steps" style="margin-bottom:0">
     <li>Cierra el aviso.</li>
-    <li>Abre los <strong>Ajustes</strong> del móvil → <strong>Aplicaciones</strong> (en algunos móviles, después «Gestión de aplicaciones») → <strong>Lee tu agenda</strong>.</li>
+    <li>Abre los <strong>Ajustes</strong> del móvil → <strong>Aplicaciones</strong> (en algunos móviles, después «Gestión de aplicaciones») → <strong>Lee tu agenda · AHIDA</strong>.</li>
     <li>Toca los <strong>tres puntos ⋮</strong> de arriba a la derecha y elige <strong>Permitir ajustes restringidos</strong>. Pon tu PIN o tu huella.</li>
     <li>Vuelve a la app y toca otra vez <span class="btn">Conceder</span>.</li>
   </ol>
@@ -226,7 +234,7 @@ Sí. Es software libre: el código está publicado para que cualquiera lo revise
 <div class="box info"><span class="t">Tus alarmas y la app de la medicación siguen funcionando</span>
 Mientras la agenda espera a que la leas, la pantalla se apaga sola como siempre y las notificaciones de otras apps se siguen viendo arriba. Las alarmas del reloj y los avisos de la medicación aparecen <strong>por encima</strong> de la agenda. Aun así, <strong>no uses esta app como recordatorio de la medicación</strong>: para eso, mantén tu alarma o tu app de siempre.</div>
 <div class="box tip"><span class="t">Para abrirla cuando quieras</span>
-Puedes abrir la app <strong>Lee tu agenda</strong> en cualquier momento y tocar <span class="btn solid">Abrir la agenda ahora</span>.</div>
+Puedes abrir la app <strong>Lee tu agenda · AHIDA</strong> en cualquier momento y tocar <span class="btn solid">Abrir la agenda ahora</span>.</div>
 
 <h2><span class="n">8</span>Consejos para sacarle partido</h2>
 <ul class="tips">
@@ -252,13 +260,15 @@ Puedes abrir la app <strong>Lee tu agenda</strong> en cualquier momento y tocar 
 </table>
 
 <h2><span class="n">10</span>Actualizar la app</h2>
-<p>De vez en cuando puede haber una versión nueva con mejoras. Abre la app, baja hasta el final, a <strong>«Acerca de»</strong>, y toca <span class="btn">Buscar actualizaciones</span>. Descarga el archivo que empieza por <strong>LeeTuAgenda-v</strong> (el número que sigue es la versión, por ejemplo <strong>LeeTuAgenda-v1.3.0.apk</strong>) e instálalo igual que la primera vez (pasos 1 y 2). Se instala encima: no pierdes la configuración.</p>
+<p>De vez en cuando puede haber una versión nueva con mejoras. Abre la app, baja hasta el final, a <strong>«Acerca de»</strong> (la parte con el logo de AHIDA), y toca <span class="btn">Buscar actualizaciones</span>. Descarga el archivo que empieza por <strong>LeeTuAgenda-AHIDA-v</strong> (el número que sigue es la versión, por ejemplo <strong>LeeTuAgenda-AHIDA-v__VERSION__.apk</strong>) e instálalo igual que la primera vez (pasos 1 y 2). Se instala encima: no pierdes la configuración.</p>
 
 <h2><span class="n">11</span>Otras cosas útiles</h2>
 <h3>Volver a ver este manual</h3>
 <p>Abre la app, baja hasta <strong>«Acerca de»</strong> y toca <span class="btn">Manual de uso (PDF)</span>. Se descargará siempre la versión más reciente.</p>
+<h3>Cambiar el idioma</h3>
+<p>La app está en <strong>castellano, euskera e inglés</strong> y usa el idioma del móvil. Para cambiarlo, toca <span class="btn">🌐 Idioma</span>, arriba del todo en la app, y elige <strong>Español</strong>, <strong>Euskara</strong> o <strong>English</strong> (o «Idioma del móvil» para volver al de siempre).</p>
 <h3>Saber qué versión tienes</h3>
-<p>En <strong>«Acerca de»</strong> verás, por ejemplo, «Versión 1.3.0». Si alguien te ayuda con un problema, díselo.</p>
+<p>En <strong>«Acerca de»</strong> verás, por ejemplo, «Versión __VERSION__». Si alguien te ayuda con un problema, díselo.</p>
 <h3>Ver qué citas encuentra la app</h3>
 <p>En la parte <strong>«3 · Calendarios»</strong>, el botón <span class="btn">Diagnóstico</span> muestra todos tus calendarios y las citas de ayer, hoy y mañana. Las que tienen ✓ saldrán en tu agenda; las que tienen ✗ indican por qué no (por ejemplo, «calendario no elegido»).</p>
 <h3>Dejar de usarla</h3>
@@ -281,8 +291,9 @@ Puedes abrir la app <strong>Lee tu agenda</strong> en cualquier momento y tocar 
 </table>
 
 <div class="foot">
-  <strong>Lee tu agenda</strong> es software libre y gratuito (licencia GPL-3.0). No tiene anuncios, no usa internet y tus citas no salen nunca del móvil.<br>
-  Código y novedades: github.com/hombrelobo2/LeeTuAgenda
+  <img src="__LOGO__" alt="AHIDA">
+  <div><strong>Lee tu agenda · AHIDA</strong> es una app de AHIDA, Asociación de personas con TDAH de Bizkaia. Es software libre y gratuito (licencia GPL-3.0): no tiene anuncios, no usa internet y tus citas no salen nunca del móvil.<br>
+  Código y novedades: github.com/hombrelobo2/AHIDA_agenda · code by Hombrelobo</div>
 </div>
 
 </body>

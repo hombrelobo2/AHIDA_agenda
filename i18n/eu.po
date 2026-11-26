@@ -10,7 +10,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Lee tu agenda\n"
-"POT-Creation-Date: 2026-11-26 17:39\n"
+"POT-Creation-Date: 2026-11-26 18:41\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"

@@ -4,7 +4,7 @@ plugins {
 }
 
 // Versión de la app: cambiar SOLO aquí. El APK se publica como LeeTuAgenda-AHIDA-v<versión>.apk
-val appVersion = "1.5.0"
+val appVersion = "1.5.1"
 
 android {
     namespace = "com.leetuagenda"

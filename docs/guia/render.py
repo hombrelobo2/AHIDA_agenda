@@ -4,7 +4,7 @@ Uso:  python3 docs/guia/render.py      (requiere playwright y pypdf)
 Salida: docs/Guia-instalacion-y-uso.pdf
 La versión de la portada se lee de app/build.gradle.kts (val appVersion).
 """
-import datetime, pathlib, re, tempfile
+import base64, datetime, pathlib, re, tempfile
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
@@ -18,15 +18,17 @@ hoy = datetime.date.today()
 fecha = f"{MESES[hoy.month - 1]} {hoy.year}"
 svg = (HERE / "qr.svg").read_text()
 svg = svg[svg.index("<svg"):]
+# Logo de AHIDA incrustado en el HTML (portada, cabecera y pie de la guía)
+logo = "data:image/jpeg;base64," + base64.b64encode((HERE / "ahida-logo.jpg").read_bytes()).decode()
 
 def fill(name):
-    html = (HERE / name).read_text().replace("__QR__", svg).replace("__VERSION__", version).replace("__FECHA__", fecha)
+    html = (HERE / name).read_text().replace("__QR__", svg).replace("__LOGO__", logo).replace("__VERSION__", version).replace("__FECHA__", fecha)
     tmp = HERE / ("_build_" + name)
     tmp.write_text(html)
     return tmp
 
-FOOTER = ('<div style="font-family:Inter,sans-serif;font-size:8pt;color:#777;width:100%;text-align:center;">'
-          'Lee tu agenda · Guía de instalación y uso · <span class="pageNumber"></span>/<span class="totalPages"></span></div>')
+FOOTER = ('<div style="font-family:Inter,sans-serif;font-size:8pt;color:#8A5A48;width:100%;text-align:center;">'
+          '<b style="color:#C24A20">AHIDA</b> · Lee tu agenda · Guía de instalación y uso · <span class="pageNumber"></span>/<span class="totalPages"></span></div>')
 
 with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
     b = p.chromium.launch()
@@ -46,7 +48,7 @@ with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
     for f in ("portada.pdf", "guia.pdf"):
         for pg in PdfReader(f"{td}/{f}").pages:
             w.add_page(pg)
-    w.add_metadata({"/Title": "Lee tu agenda · Guía de instalación y uso", "/Author": "Lee tu agenda",
+    w.add_metadata({"/Title": "Lee tu agenda · AHIDA · Guía de instalación y uso", "/Author": "AHIDA · code by Hombrelobo",
                     "/Subject": f"Versión {version}"})
     with open(OUT, "wb") as o:
         w.write(o)

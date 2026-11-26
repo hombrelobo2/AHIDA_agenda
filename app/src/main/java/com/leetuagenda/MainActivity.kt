@@ -359,6 +359,15 @@ class MainActivity : Activity() {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse("$REPO_URL/releases/latest")))
         }, fullWidth().apply { topMargin = dp(10) })
         addCard(about)
+
+        // Pie de página: autoría del código
+        content.addView(TextView(this).apply {
+            text = getString(R.string.code_by)
+            textSize = 12f
+            setTextColor(textSoft)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(2), 0, dp(10))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
     companion object {
