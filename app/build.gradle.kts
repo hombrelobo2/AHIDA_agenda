@@ -3,15 +3,16 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Versión de la app: cambiar SOLO aquí. El APK se publica como LeeTuAgenda-v<versión>.apk
-val appVersion = "1.4.0"
+// Versión de la app: cambiar SOLO aquí. El APK se publica como LeeTuAgenda-AHIDA-v<versión>.apk
+val appVersion = "1.5.0"
 
 android {
     namespace = "com.leetuagenda"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.leetuagenda"
+        // Paquete propio: convive en el móvil con la app original «Lee tu agenda» (com.leetuagenda)
+        applicationId = "org.ahida.agenda"
         minSdk = 26
         targetSdk = 35
         versionName = appVersion

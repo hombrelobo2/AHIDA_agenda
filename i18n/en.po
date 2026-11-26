@@ -10,7 +10,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Lee tu agenda\n"
-"POT-Creation-Date: 2026-11-26 16:52\n"
+"POT-Creation-Date: 2026-11-26 17:39\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -242,6 +242,18 @@ msgctxt "version"
 msgid "Versión %1$s (%2$s)"
 msgstr "Version %1$s (%2$s)"
 
+#. Descripción del logo para lectores de pantalla (TalkBack)
+#: app/src/main/res/values/strings.xml:ahida_logo_desc
+msgctxt "ahida_logo_desc"
+msgid "Logo de AHIDA"
+msgstr "AHIDA logo"
+
+#. Línea bajo el logo en «Acerca de». AHIDA es un nombre propio: no se traduce
+#: app/src/main/res/values/strings.xml:ahida_text
+msgctxt "ahida_text"
+msgid "Una app de AHIDA, Asociación de personas con TDAH de Bizkaia."
+msgstr "An app by AHIDA, the association of people with ADHD in Bizkaia."
+
 #: app/src/main/res/values/strings.xml:about_text
 msgctxt "about_text"
 msgid "Software libre (licencia GPL-3.0): sin anuncios, sin internet y sin recoger datos. Tu agenda no sale del móvil."
@@ -296,10 +308,10 @@ msgstr "📞 Call"
 msgctxt "no_calendar_perm"
 msgid ""
 "Falta el permiso del calendario.\n"
-"Abre la app «Lee tu agenda» y concédelo."
+"Abre la app «Lee tu agenda · AHIDA» y concédelo."
 msgstr ""
 "Calendar access is missing.\n"
-"Open the «Lee tu agenda» app and allow it."
+"Open the «Lee tu agenda · AHIDA» app and allow it."
 
 #: app/src/main/res/values/strings.xml:nothing_today
 msgctxt "nothing_today"

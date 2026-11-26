@@ -10,10 +10,10 @@ import java.time.ZoneId
 
 /** Programa el aviso diario y los recordatorios insistentes. */
 object Scheduler {
-    const val ACTION_DAILY = "com.leetuagenda.DAILY"
-    const val ACTION_NAG = "com.leetuagenda.NAG"
+    const val ACTION_DAILY = "org.ahida.agenda.DAILY"
+    const val ACTION_NAG = "org.ahida.agenda.NAG"
     private const val RC_DAILY = 100
-    const val ACTION_TEST = "com.leetuagenda.TEST"
+    const val ACTION_TEST = "org.ahida.agenda.TEST"
     private const val RC_NAG = 200
     private const val RC_TEST = 300
 

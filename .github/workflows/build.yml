@@ -1,6 +1,6 @@
 # Compila el APK firmado en cada cambio y lo publica en "Releases".
-# - Cada versión tiene su propia publicación: vX.Y.Z con LeeTuAgenda-vX.Y.Z.apk
-# - La publicación "ultima-version" es un enlace fijo (lo usa el QR de la guía) con LeeTuAgenda.apk
+# - Cada versión tiene su propia publicación: vX.Y.Z con LeeTuAgenda-AHIDA-vX.Y.Z.apk
+# - La publicación "ultima-version" es un enlace fijo (lo usa el QR de la guía) con LeeTuAgenda-AHIDA.apk
 # La versión se define en app/build.gradle.kts (val appVersion).
 # La clave de firma está en Settings → Secrets and variables → Actions (nunca en el código):
 #   SIGNING_KEYSTORE_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD
@@ -32,7 +32,7 @@ jobs:
         run: |
           VERSION=$(grep -oP 'val appVersion = "\K[^"]+' app/build.gradle.kts)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "APK=LeeTuAgenda-v$VERSION.apk" >> "$GITHUB_ENV"
+          echo "APK=LeeTuAgenda-AHIDA-v$VERSION.apk" >> "$GITHUB_ENV"
           echo "Versión: $VERSION"
 
       - name: Preparar la clave de firma
@@ -55,12 +55,12 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk "$APK"
-          cp "$APK" LeeTuAgenda.apk
+          cp "$APK" LeeTuAgenda-AHIDA.apk
           rm -f "$RUNNER_TEMP/release.jks"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LeeTuAgenda-v${{ env.VERSION }}
+          name: LeeTuAgenda-AHIDA-v${{ env.VERSION }}
           path: ${{ env.APK }}
 
       - name: Publicar la versión
@@ -68,13 +68,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v$VERSION"
-          NOTES="Lee tu agenda $VERSION (commit ${GITHUB_SHA::7}). Descarga $APK e instálalo encima de la versión anterior."
+          NOTES="Lee tu agenda · AHIDA $VERSION (commit ${GITHUB_SHA::7}). Descarga $APK e instálalo encima de la versión anterior."
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Misma versión recompilada: se reemplaza el APK
             gh release upload "$TAG" "$APK" --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" "$APK" --title "Lee tu agenda $VERSION" --notes "$NOTES" --latest
+            gh release create "$TAG" "$APK" --title "Lee tu agenda · AHIDA $VERSION" --notes "$NOTES" --latest
           fi
 
       - name: Actualizar el enlace fijo (QR de la guía)
@@ -82,7 +82,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete ultima-version --yes --cleanup-tag || true
-          gh release create ultima-version LeeTuAgenda.apk \
+          gh release create ultima-version LeeTuAgenda-AHIDA.apk \
             --title "Enlace fijo a la última versión ($VERSION)" \
             --notes "Copia de la versión $VERSION con nombre fijo, para el código QR de la guía. Para ver el historial de versiones, mira las publicaciones vX.Y.Z." \
             --latest=false

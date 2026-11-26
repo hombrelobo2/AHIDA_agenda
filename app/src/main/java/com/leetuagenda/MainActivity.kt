@@ -19,6 +19,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Switch
@@ -40,6 +41,10 @@ class MainActivity : Activity() {
     private val warn = Color.parseColor("#D9822B")
     private val textMain = Color.parseColor("#1B1D29")
     private val textSoft = Color.parseColor("#646A80")
+    /** Naranja de AHIDA (fondo del logo). */
+    private val ahidaOrange = Color.parseColor("#ED6436")
+    /** Naranja AHIDA oscurecido para textos y botones: contraste 4,9:1 con el blanco (el original da 3,2:1). */
+    private val ahidaText = Color.parseColor("#C24A20")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,23 +91,23 @@ class MainActivity : Activity() {
         ).apply { bottomMargin = dp(14) })
     }
 
-    private fun sectionTitle(t: String) = TextView(this).apply {
+    private fun sectionTitle(t: String, color: Int = textSoft) = TextView(this).apply {
         text = t.uppercase()
-        setTextColor(textSoft)
+        setTextColor(color)
         textSize = 12f
         letterSpacing = 0.08f
         typeface = Typeface.DEFAULT_BOLD
         setPadding(dp(4), dp(8), 0, dp(8))
     }
 
-    private fun button(label: String, primary: Boolean = false, onClick: () -> Unit) = Button(this).apply {
+    private fun button(label: String, primary: Boolean = false, color: Int = indigo, onClick: () -> Unit) = Button(this).apply {
         text = label
         isAllCaps = false
         textSize = 15f
-        setTextColor(if (primary) Color.WHITE else indigo)
+        setTextColor(if (primary) Color.WHITE else color)
         background = GradientDrawable().apply {
             cornerRadius = dp(22).toFloat()
-            if (primary) setColor(indigo) else { setColor(Color.TRANSPARENT); setStroke(dp(1), indigo) }
+            if (primary) setColor(color) else { setColor(Color.TRANSPARENT); setStroke(dp(1), color) }
         }
         setOnClickListener { onClick() }
     }
@@ -307,8 +312,18 @@ class MainActivity : Activity() {
         })
 
         // --- Acerca de ---
-        content.addView(sectionTitle(getString(R.string.section_about)))
+        content.addView(sectionTitle(getString(R.string.section_about), ahidaText))
         val about = card()
+        // Logo de AHIDA a todo el ancho, con las esquinas redondeadas
+        about.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ahida_logo)
+            contentDescription = getString(R.string.ahida_logo_desc)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            background = GradientDrawable().apply { setColor(ahidaOrange); cornerRadius = dp(12).toFloat() }
+            clipToOutline = true
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            .apply { bottomMargin = dp(12) })
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "?" }
         about.addView(TextView(this).apply {
             text = getString(R.string.app_name)
@@ -323,24 +338,31 @@ class MainActivity : Activity() {
             setPadding(0, dp(2), 0, dp(6))
         })
         about.addView(TextView(this).apply {
+            text = getString(R.string.ahida_text)
+            textSize = 14f
+            setTextColor(ahidaText)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(0, 0, 0, dp(6))
+        })
+        about.addView(TextView(this).apply {
             text = getString(R.string.about_text)
             textSize = 14f
             setTextColor(textSoft)
         })
-        about.addView(button(getString(R.string.manual_button), primary = true) {
+        about.addView(button(getString(R.string.manual_button), primary = true, color = ahidaText) {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse(MANUAL_URL)))
         }, fullWidth().apply { topMargin = dp(12) })
-        about.addView(button(getString(R.string.source_button)) {
+        about.addView(button(getString(R.string.source_button), color = ahidaText) {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL)))
         }, fullWidth().apply { topMargin = dp(10) })
-        about.addView(button(getString(R.string.updates_button)) {
+        about.addView(button(getString(R.string.updates_button), color = ahidaText) {
             safeStart(Intent(Intent.ACTION_VIEW, Uri.parse("$REPO_URL/releases/latest")))
         }, fullWidth().apply { topMargin = dp(10) })
         addCard(about)
     }
 
     companion object {
-        const val REPO_URL = "https://github.com/hombrelobo2/LeeTuAgenda"
+        const val REPO_URL = "https://github.com/hombrelobo2/AHIDA_agenda"
         /** Manual de uso en PDF: siempre la última versión publicada en el repositorio. */
         const val MANUAL_URL = "$REPO_URL/raw/main/docs/Guia-instalacion-y-uso.pdf"
     }

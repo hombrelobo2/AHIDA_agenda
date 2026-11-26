@@ -34,7 +34,7 @@
             android:name=".AgendaActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:taskAffinity="com.leetuagenda.agenda"
+            android:taskAffinity="org.ahida.agenda.agenda"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:theme="@style/AgendaTheme" />

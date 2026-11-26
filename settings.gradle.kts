@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "LeeTuAgenda"
+rootProject.name = "AHIDA_agenda"
 include(":app")

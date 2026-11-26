@@ -8,7 +8,7 @@
     Los comentarios encima de cada texto llegan al traductor como notas.
 -->
 <resources>
-    <string name="app_name" translatable="false">Lee tu agenda</string>
+    <string name="app_name" translatable="false">Lee tu agenda · AHIDA</string>
     <string name="lang_es" translatable="false">Español</string>
     <string name="lang_en" translatable="false">English</string>
     <string name="lang_eu" translatable="false">Euskara</string>
@@ -77,6 +77,10 @@
     <string name="section_about">Acerca de</string>
     <!-- %1$s = número de versión (1.4.0), %2$s = código interno de compilación -->
     <string name="version">Versión %1$s (%2$s)</string>
+    <!-- Descripción del logo para lectores de pantalla (TalkBack) -->
+    <string name="ahida_logo_desc">Logo de AHIDA</string>
+    <!-- Línea bajo el logo en «Acerca de». AHIDA es un nombre propio: no se traduce -->
+    <string name="ahida_text">Una app de AHIDA, Asociación de personas con TDAH de Bizkaia.</string>
     <string name="about_text">Software libre (licencia GPL-3.0): sin anuncios, sin internet y sin recoger datos. Tu agenda no sale del móvil.</string>
     <!-- Botón. El manual en PDF de momento solo existe en castellano: en otros idiomas conviene indicarlo -->
     <string name="manual_button">📖 Manual de uso (PDF)</string>
@@ -95,7 +99,7 @@
     <string name="agenda_title">Lee cada entrada y tócala</string>
     <!-- Botón para abrir el marcador de teléfono -->
     <string name="call">📞 Llamar</string>
-    <string name="no_calendar_perm">Falta el permiso del calendario.\nAbre la app «Lee tu agenda» y concédelo.</string>
+    <string name="no_calendar_perm">Falta el permiso del calendario.\nAbre la app «Lee tu agenda · AHIDA» y concédelo.</string>
     <string name="nothing_today">Hoy no hay nada en tu agenda. 🎉</string>
     <!-- Evento que dura todo el día (en lugar de la hora) -->
     <string name="all_day">Todo el día</string>
