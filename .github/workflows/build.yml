@@ -43,7 +43,8 @@ jobs:
             echo "::error::Faltan los secrets de firma (SIGNING_KEYSTORE_BASE64...). Ver README."
             exit 1
           fi
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          # Se quitan espacios y saltos de línea que se cuelan al pegar el secreto
+          printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Compilar

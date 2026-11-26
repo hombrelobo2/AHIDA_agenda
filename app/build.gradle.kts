@@ -27,14 +27,15 @@ android {
     // Firma de publicación: la clave NO está en el repositorio.
     // Se lee de variables de entorno (en GitHub vienen de los "secrets").
     // Sin ellas (compilación local o F-Droid) el APK release sale sin firmar.
+    // trim(): al pegar un secreto en GitHub es fácil que se cuele un espacio o un salto de línea.
     val keystorePath = System.getenv("SIGNING_KEYSTORE_FILE")
     signingConfigs {
         if (keystorePath != null) {
             create("release") {
                 storeFile = file(keystorePath)
-                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
-                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
-                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")?.trim()
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")?.trim()
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")?.trim()
             }
         }
     }
